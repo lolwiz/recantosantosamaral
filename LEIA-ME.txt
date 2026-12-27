@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.6)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.7)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -117,9 +117,12 @@ direto não funciona — use este jeito 2.
 Auto-impressão (opcional, desligada por padrão): em
 Configurações -> Impressora, ligando "Imprimir
 automaticamente pedido novo", cada pedido novo que aparecer
-na Gestão imprime uma vez só. Só funciona com o painel
-aberto neste aparelho e a impressora conectada; se falhar,
-o painel avisa e continua normal, e você imprime pelo botão.
+na Gestão imprime uma vez só. Item adicionado depois numa
+comanda aberta imprime só o cupom do complemento, uma vez —
+o pedido inteiro NÃO reimprime por causa de complemento.
+Só funciona com o painel aberto neste aparelho e a
+impressora conectada; se falhar, o painel avisa e continua
+normal, e você imprime pelo botão.
 
 ITEM AVULSO (FORA DO CARDÁPIO)
 -------------------------------
@@ -191,3 +194,38 @@ mexem no estoque). Se não houver venda vinculada encontrada, nenhuma
 venda é apagada e o painel avisa na confirmação. Garçom/atendente
 não vê o botão e não consegue excluir. Use para apagar pedido de
 teste lançado errado.
+
+ADICIONAR ITENS NA COMANDA ABERTA (v1.2.7)
+------------------------------------------
+Pedido aberto (Novo, Preparando ou Pronto) é comanda: dá para
+colocar item novo no MESMO pedido, sem criar outro. Dois
+jeitos: na Gestão, toque no pedido para abrir o detalhe e
+toque em "➕ Adicionar itens"; ou, na tela do garçom, toque em
+"➕ Adicionar itens" no pedido aberto em "Pedidos recentes".
+Abre a tela de produtos já ligada na comanda ("Adicionando ao
+Pedido #n — Mesa X, total atual R$ Y"), sem pedir tipo/mesa de
+novo: escolha só os itens novos (produto, dose, feito na hora
+e item avulso funcionam) e toque em "Adicionar ao pedido #n".
+Cancelar volta sem mexer em nada — e se você tinha um pedido
+novo em andamento no carrinho, ele fica guardado e volta.
+
+Ao adicionar: o total da comanda recalcula, o estoque dos
+itens novos já fica reservado (não vende o que não tem) e os
+itens entram identificados no detalhe ("➕ Adicionado às
+HH:MM por quem"). Se o pedido estava PRONTO, ele volta para
+PREPARANDO, para a cozinha preparar o complemento — a tela
+avisa antes e depois. Pedido finalizado ou cancelado não
+aceita item novo: abra um pedido novo para a mesa/cliente.
+
+Impressão do complemento: depois de adicionar, a tela oferece
+o cupom SÓ do complemento ("COMPLEMENTO Pedido #n", com os
+itens novos, total do complemento e total da comanda) pelos
+botões Bluetooth e pelo sistema, além do cupom completo. No
+detalhe da Gestão também dá para reimprimir cada complemento,
+e o cupom completo marca os itens adicionados depois. Com a
+auto-impressão ligada na Gestão, o complemento imprime
+sozinho uma vez; o pedido inteiro não reimprime.
+
+Garçom/atendente pode adicionar itens (é o trabalho dele),
+mas continua sem acesso à Gestão. Dois aparelhos adicionando
+ao mesmo tempo somam os dois complementos, sem duplicar.

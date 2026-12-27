@@ -206,9 +206,17 @@ body.so-pedidos [data-nav-target="pedidos"]{display:none}
 .order-compact-total{font-weight:900;font-size:17px;color:#4e3319}
 .order-compact-hint{color:#7a6a4f;font-size:12.5px;font-weight:700}
 #orderDetailBody .order-where{font-size:16px}
-</style></head><body><div id="erroBanner" class="hide" role="alert" style="position:fixed;left:10px;right:10px;top:10px;z-index:9999;background:#9b3020;color:#fff;border-radius:12px;padding:12px 14px;font:700 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)"></div><script>window.__mostrarErro=function(e){try{var b=document.getElementById("erroBanner");if(!b)return;var m=String((e&&e.message)||e||"erro desconhecido").replace(/[A-Za-z0-9_\-]{30,}/g,"…").slice(0,180);b.textContent="⚠️ Erro no painel: "+m+" — tire um print desta mensagem. Toque para fechar.";b.classList.remove("hide");b.onclick=function(){b.classList.add("hide")}}catch(_){}};window.addEventListener("error",function(ev){window.__mostrarErro(ev.error||ev.message)});window.addEventListener("unhandledrejection",function(ev){window.__mostrarErro(ev.reason)});</script><div id="loginScreen" class="login"><div class="panel"><img src="logo.svg" alt="Logo Recanto Santos Amaral"><h1 id="loginTitle">Recanto Santos Amaral</h1><form id="loginForm"><label>Usuário</label><input id="loginUser" value="adm" maxlength="35" required autocomplete="username" list="loginSuggestions"><datalist id="loginSuggestions"><option value="adm"></option></datalist><label>Senha</label><div class="password-field"><input id="loginPass" type="password" required autocomplete="current-password"><button type="button" class="password-eye" data-password-eye="loginPass" aria-controls="loginPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Entrar</button><button type="button" id="changeConnection" class="hide">Usar outra conexão GitHub</button></form><p class="muted">Esqueceu a senha? O ADM pode redefinir em Configurações.</p><p id="loginError" role="alert"></p></div></div><div id="connectionScreen" class="login hide"><div class="panel"><h2>Conectar dados do GitHub</h2><p class="muted">Agora informe o acesso ao repositório privado para concluir a autenticação e sincronizar.</p><form id="connectionForm"><label>GitHub: proprietário</label><input id="repoOwner" required placeholder="Seu usuário GitHub"><label>Repositório privado de dados</label><input id="repoName" required value="recantosantosamaral-dados"><label>Token fine-grained (Contents: Read and write)</label><input id="repoToken" type="password" required autocomplete="off" placeholder="Cole o token fine-grained"><p class="muted" style="margin:12px 0 0">Neste aparelho você fica logado por 30 dias, renovando a cada uso — fechar a aba ou o navegador não desloga. Use só em aparelho pessoal: quem abrir o painel aqui entra direto. O botão Sair apaga a sessão deste aparelho.</p><button class="primary">Conectar e abrir painel</button><button type="button" id="backLogin">Voltar</button></form><p id="connectionError" role="alert"></p><form id="setupForm" class="hide"><h3>Primeiro acesso: criar senha do ADM</h3><p class="muted">Ainda não há usuários cadastrados nestes dados. Crie agora a senha do usuário adm e guarde-a em local seguro.</p><label>Nova senha do ADM (mínimo 10 caracteres)</label><div class="password-field"><input id="setupPass" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass" aria-controls="setupPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><label>Confirmar senha</label><div class="password-field"><input id="setupPass2" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass2" aria-controls="setupPass2" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Criar senha e entrar</button><button type="button" id="backSetup">Voltar</button></form><p id="setupError" role="alert"></p></div></div><div id="shell" class="hide"><header><div class="brand"><img src="logo.svg" alt="Logo Recanto Santos Amaral" style="width:54px;height:54px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="brand">Recanto Santos Amaral</span></div><div class="actions"><span id="who"></span><div class="sync-control"><span id="syncIndicator" role="status" aria-live="polite">Aguardando sincronização</span><button id="refresh">Atualizar</button></div><button id="logout">Sair</button></div></header><div class="hero"><div class="hero-content"><span class="hero-eyebrow">🌿 GESTÃO DO RECANTO</span><h2>Seu recanto, tudo sob controle.</h2><p>Pedidos, estoque e resultados em um só lugar.</p><div class="hero-chips"><span>● Estoque em tempo real</span><span>● Financeiro organizado</span></div></div></div><div class="menu-bar"><button type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu">☰ Menu</button><span id="currentScreen">🏠 Início</span></div><div class="menu-backdrop" id="menuBackdrop"></div><aside class="side-menu" id="sideMenu" aria-label="Menu principal" aria-hidden="true"><div class="side-head"><strong>Recanto Santos Amaral</strong><button type="button" class="side-close" id="menuClose" aria-label="Fechar menu">✕ Fechar</button></div><div class="menu-group open" data-menu-group="inicio"><button type="button" class="menu-group-btn active" data-menu-tab="inicio" aria-expanded="true">🏠 Início<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="inicio" data-nav-target="inicio" data-nav-label="🏠 Início › 👀 Visão geral"><span class="menu-ico" aria-hidden="true">👀</span><span class="menu-txt">Visão geral</span></button><button type="button" data-nav-tab="inicio" data-nav-target="secAtencao" data-nav-label="🏠 Início › ⚠️ Produtos que precisam de atenção"><span class="menu-ico" aria-hidden="true">⚠️</span><span class="menu-txt">Produtos que precisam de atenção</span></button><button type="button" data-nav-tab="inicio" data-nav-target="popup:bills" data-nav-label="🏠 Início › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button></div></div><div class="menu-group" data-menu-group="pedidos"><button type="button" class="menu-group-btn" data-menu-tab="pedidos" aria-expanded="false">🧾 Pedidos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="pedidos" data-nav-target="pedidos" data-nav-label="🧾 Pedidos › 📋 Pedidos recebidos"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Pedidos recebidos</span></button><button type="button" data-nav-tab="fazerpedido" data-nav-target="fazerpedido" data-nav-label="🧾 Pedidos › 🛎️ Fazer pedido"><span class="menu-ico" aria-hidden="true">🛎️</span><span class="menu-txt">Fazer pedido</span></button></div></div><div class="menu-group" data-menu-group="entrada"><button type="button" class="menu-group-btn" data-menu-tab="entrada" aria-expanded="false">📥 Entrada<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="entrada" data-nav-target="secEntrada" data-nav-label="📥 Entrada › 📥 Entrada de estoque"><span class="menu-ico" aria-hidden="true">📥</span><span class="menu-txt">Entrada de estoque</span></button><button type="button" data-nav-tab="entrada" data-nav-target="secEntradaHistorico" data-nav-label="📥 Entrada › 🕘 Histórico de entradas"><span class="menu-ico" aria-hidden="true">🕘</span><span class="menu-txt">Histórico de entradas</span></button></div></div><div class="menu-group" data-menu-group="saida"><button type="button" class="menu-group-btn" data-menu-tab="saida" aria-expanded="false">🛒 Saída<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="saida" data-nav-target="secRegistrarVenda" data-nav-label="🛒 Saída › 🛍️ Registrar venda"><span class="menu-ico" aria-hidden="true">🛍️</span><span class="menu-txt">Registrar venda</span></button><button type="button" data-nav-tab="saida" data-nav-target="secVendasDia" data-nav-label="🛒 Saída › 📅 Vendas do dia (histórico)"><span class="menu-ico" aria-hidden="true">📅</span><span class="menu-txt">Vendas do dia (histórico)</span></button></div></div><div class="menu-group" data-menu-group="estoque"><button type="button" class="menu-group-btn" data-menu-tab="estoque" aria-expanded="false">📦 Estoque<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="estoque" data-nav-target="estoque" data-nav-label="📦 Estoque › 📦 Produtos em estoque"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos em estoque</span></button><button type="button" data-nav-tab="estoque" data-nav-target="stockCats" data-nav-label="📦 Estoque › 🔎 Categorias e busca"><span class="menu-ico" aria-hidden="true">🔎</span><span class="menu-txt">Categorias e busca</span></button></div></div><div class="menu-group" data-menu-group="invest"><button type="button" class="menu-group-btn" data-menu-tab="invest" aria-expanded="false">💰 Investimentos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="💰 Investimentos › 💸 Registrar despesa / investimento"><span class="menu-ico" aria-hidden="true">💸</span><span class="menu-txt">Registrar despesa / investimento</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesaHistorico" data-nav-label="💰 Investimentos › 📜 Histórico"><span class="menu-ico" aria-hidden="true">📜</span><span class="menu-txt">Histórico</span></button><button type="button" data-nav-tab="invest" data-nav-target="expenseSettings" data-nav-label="💰 Investimentos › 🏷️ Tipos de lançamento"><span class="menu-ico" aria-hidden="true">🏷️</span><span class="menu-txt">Tipos de lançamento</span></button></div></div><div class="menu-group" data-menu-group="financeiro"><button type="button" class="menu-group-btn" data-menu-tab="financeiro" aria-expanded="false">📊 Financeiro<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="financeiro" data-nav-target="secFinPeriodo" data-nav-label="📊 Financeiro › 📋 Resumo do período"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Resumo do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinCaixa" data-nav-label="📊 Financeiro › 💵 Caixa do período"><span class="menu-ico" aria-hidden="true">💵</span><span class="menu-txt">Caixa do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="popup:bills" data-nav-label="📊 Financeiro › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="📊 Financeiro › 💰 Despesas e investimentos"><span class="menu-ico" aria-hidden="true">💰</span><span class="menu-txt">Despesas e investimentos</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinInvest" data-nav-label="📊 Financeiro › 📈 Recuperação do investimento"><span class="menu-ico" aria-hidden="true">📈</span><span class="menu-txt">Recuperação do investimento</span></button></div></div><div class="menu-group" data-menu-group="config"><button type="button" class="menu-group-btn" data-menu-tab="config" aria-expanded="false">⚙️ Configurações<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="config" data-nav-target="popup:products" data-nav-label="⚙️ Configurações › 📦 Produtos"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos</span></button><button type="button" data-nav-tab="config" data-nav-target="feesPanel" data-nav-label="⚙️ Configurações › 💳 Taxas da maquininha (ADM)" data-nav-adm="feesPanel"><span class="menu-ico" aria-hidden="true">💳</span><span class="menu-txt">Taxas da maquininha (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="printerPanel" data-nav-label="⚙️ Configurações › 🖨️ Impressora (ADM)" data-nav-adm="printerPanel"><span class="menu-ico" aria-hidden="true">🖨️</span><span class="menu-txt">Impressora (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="usersPanel" data-nav-label="⚙️ Configurações › 👥 Usuários (ADM)" data-nav-adm="usersPanel"><span class="menu-ico" aria-hidden="true">👥</span><span class="menu-txt">Usuários (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="identityPanel" data-nav-label="⚙️ Configurações › 🏪 Identidade do estabelecimento (ADM)" data-nav-adm="identityPanel"><span class="menu-ico" aria-hidden="true">🏪</span><span class="menu-txt">Identidade do estabelecimento (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="secMinhaSenha" data-nav-label="⚙️ Configurações › 🔑 Trocar minha senha"><span class="menu-ico" aria-hidden="true">🔑</span><span class="menu-txt">Trocar minha senha</span></button><button type="button" data-nav-tab="config" data-nav-target="secBackup" data-nav-label="⚙️ Configurações › 💾 Backup"><span class="menu-ico" aria-hidden="true">💾</span><span class="menu-txt">Backup</span></button></div></div><div class="side-foot"><button type="button" id="menuRefresh"><span class="menu-ico" aria-hidden="true">🔄</span><span class="menu-txt">Atualizar</span></button><button type="button" id="menuLogout"><span class="menu-ico" aria-hidden="true">🚪</span><span class="menu-txt">Sair</span></button></div><div class="side-version">Recanto Santos Amaral · Versão 1.2.6</div></aside><main>
+
+/* comanda aberta: adicionar itens no mesmo pedido */
+.fp-append-banner{background:#f3e8cd;border:1px solid #b98a3e;border-radius:11px;padding:12px;font-weight:750;margin-bottom:12px;color:#4e3319}
+.fp-append-banner p{margin:0 0 10px}
+#fpAppendCancel{width:100%;padding:12px;font-weight:800}
+.fp-append-btn{font-weight:800}
+.order-addition-head{font-weight:850;color:#55602e;background:#eef0d8;border-radius:8px;padding:6px 9px;margin:8px 0 4px;font-size:13px}
+.order-append-btn{width:100%}
+</style></head><body><div id="erroBanner" class="hide" role="alert" style="position:fixed;left:10px;right:10px;top:10px;z-index:9999;background:#9b3020;color:#fff;border-radius:12px;padding:12px 14px;font:700 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)"></div><script>window.__mostrarErro=function(e){try{var b=document.getElementById("erroBanner");if(!b)return;var m=String((e&&e.message)||e||"erro desconhecido").replace(/[A-Za-z0-9_\-]{30,}/g,"…").slice(0,180);b.textContent="⚠️ Erro no painel: "+m+" — tire um print desta mensagem. Toque para fechar.";b.classList.remove("hide");b.onclick=function(){b.classList.add("hide")}}catch(_){}};window.addEventListener("error",function(ev){window.__mostrarErro(ev.error||ev.message)});window.addEventListener("unhandledrejection",function(ev){window.__mostrarErro(ev.reason)});</script><div id="loginScreen" class="login"><div class="panel"><img src="logo.svg" alt="Logo Recanto Santos Amaral"><h1 id="loginTitle">Recanto Santos Amaral</h1><form id="loginForm"><label>Usuário</label><input id="loginUser" value="adm" maxlength="35" required autocomplete="username" list="loginSuggestions"><datalist id="loginSuggestions"><option value="adm"></option></datalist><label>Senha</label><div class="password-field"><input id="loginPass" type="password" required autocomplete="current-password"><button type="button" class="password-eye" data-password-eye="loginPass" aria-controls="loginPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Entrar</button><button type="button" id="changeConnection" class="hide">Usar outra conexão GitHub</button></form><p class="muted">Esqueceu a senha? O ADM pode redefinir em Configurações.</p><p id="loginError" role="alert"></p></div></div><div id="connectionScreen" class="login hide"><div class="panel"><h2>Conectar dados do GitHub</h2><p class="muted">Agora informe o acesso ao repositório privado para concluir a autenticação e sincronizar.</p><form id="connectionForm"><label>GitHub: proprietário</label><input id="repoOwner" required placeholder="Seu usuário GitHub"><label>Repositório privado de dados</label><input id="repoName" required value="recantosantosamaral-dados"><label>Token fine-grained (Contents: Read and write)</label><input id="repoToken" type="password" required autocomplete="off" placeholder="Cole o token fine-grained"><p class="muted" style="margin:12px 0 0">Neste aparelho você fica logado por 30 dias, renovando a cada uso — fechar a aba ou o navegador não desloga. Use só em aparelho pessoal: quem abrir o painel aqui entra direto. O botão Sair apaga a sessão deste aparelho.</p><button class="primary">Conectar e abrir painel</button><button type="button" id="backLogin">Voltar</button></form><p id="connectionError" role="alert"></p><form id="setupForm" class="hide"><h3>Primeiro acesso: criar senha do ADM</h3><p class="muted">Ainda não há usuários cadastrados nestes dados. Crie agora a senha do usuário adm e guarde-a em local seguro.</p><label>Nova senha do ADM (mínimo 10 caracteres)</label><div class="password-field"><input id="setupPass" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass" aria-controls="setupPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><label>Confirmar senha</label><div class="password-field"><input id="setupPass2" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass2" aria-controls="setupPass2" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Criar senha e entrar</button><button type="button" id="backSetup">Voltar</button></form><p id="setupError" role="alert"></p></div></div><div id="shell" class="hide"><header><div class="brand"><img src="logo.svg" alt="Logo Recanto Santos Amaral" style="width:54px;height:54px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="brand">Recanto Santos Amaral</span></div><div class="actions"><span id="who"></span><div class="sync-control"><span id="syncIndicator" role="status" aria-live="polite">Aguardando sincronização</span><button id="refresh">Atualizar</button></div><button id="logout">Sair</button></div></header><div class="hero"><div class="hero-content"><span class="hero-eyebrow">🌿 GESTÃO DO RECANTO</span><h2>Seu recanto, tudo sob controle.</h2><p>Pedidos, estoque e resultados em um só lugar.</p><div class="hero-chips"><span>● Estoque em tempo real</span><span>● Financeiro organizado</span></div></div></div><div class="menu-bar"><button type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu">☰ Menu</button><span id="currentScreen">🏠 Início</span></div><div class="menu-backdrop" id="menuBackdrop"></div><aside class="side-menu" id="sideMenu" aria-label="Menu principal" aria-hidden="true"><div class="side-head"><strong>Recanto Santos Amaral</strong><button type="button" class="side-close" id="menuClose" aria-label="Fechar menu">✕ Fechar</button></div><div class="menu-group open" data-menu-group="inicio"><button type="button" class="menu-group-btn active" data-menu-tab="inicio" aria-expanded="true">🏠 Início<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="inicio" data-nav-target="inicio" data-nav-label="🏠 Início › 👀 Visão geral"><span class="menu-ico" aria-hidden="true">👀</span><span class="menu-txt">Visão geral</span></button><button type="button" data-nav-tab="inicio" data-nav-target="secAtencao" data-nav-label="🏠 Início › ⚠️ Produtos que precisam de atenção"><span class="menu-ico" aria-hidden="true">⚠️</span><span class="menu-txt">Produtos que precisam de atenção</span></button><button type="button" data-nav-tab="inicio" data-nav-target="popup:bills" data-nav-label="🏠 Início › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button></div></div><div class="menu-group" data-menu-group="pedidos"><button type="button" class="menu-group-btn" data-menu-tab="pedidos" aria-expanded="false">🧾 Pedidos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="pedidos" data-nav-target="pedidos" data-nav-label="🧾 Pedidos › 📋 Pedidos recebidos"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Pedidos recebidos</span></button><button type="button" data-nav-tab="fazerpedido" data-nav-target="fazerpedido" data-nav-label="🧾 Pedidos › 🛎️ Fazer pedido"><span class="menu-ico" aria-hidden="true">🛎️</span><span class="menu-txt">Fazer pedido</span></button></div></div><div class="menu-group" data-menu-group="entrada"><button type="button" class="menu-group-btn" data-menu-tab="entrada" aria-expanded="false">📥 Entrada<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="entrada" data-nav-target="secEntrada" data-nav-label="📥 Entrada › 📥 Entrada de estoque"><span class="menu-ico" aria-hidden="true">📥</span><span class="menu-txt">Entrada de estoque</span></button><button type="button" data-nav-tab="entrada" data-nav-target="secEntradaHistorico" data-nav-label="📥 Entrada › 🕘 Histórico de entradas"><span class="menu-ico" aria-hidden="true">🕘</span><span class="menu-txt">Histórico de entradas</span></button></div></div><div class="menu-group" data-menu-group="saida"><button type="button" class="menu-group-btn" data-menu-tab="saida" aria-expanded="false">🛒 Saída<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="saida" data-nav-target="secRegistrarVenda" data-nav-label="🛒 Saída › 🛍️ Registrar venda"><span class="menu-ico" aria-hidden="true">🛍️</span><span class="menu-txt">Registrar venda</span></button><button type="button" data-nav-tab="saida" data-nav-target="secVendasDia" data-nav-label="🛒 Saída › 📅 Vendas do dia (histórico)"><span class="menu-ico" aria-hidden="true">📅</span><span class="menu-txt">Vendas do dia (histórico)</span></button></div></div><div class="menu-group" data-menu-group="estoque"><button type="button" class="menu-group-btn" data-menu-tab="estoque" aria-expanded="false">📦 Estoque<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="estoque" data-nav-target="estoque" data-nav-label="📦 Estoque › 📦 Produtos em estoque"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos em estoque</span></button><button type="button" data-nav-tab="estoque" data-nav-target="stockCats" data-nav-label="📦 Estoque › 🔎 Categorias e busca"><span class="menu-ico" aria-hidden="true">🔎</span><span class="menu-txt">Categorias e busca</span></button></div></div><div class="menu-group" data-menu-group="invest"><button type="button" class="menu-group-btn" data-menu-tab="invest" aria-expanded="false">💰 Investimentos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="💰 Investimentos › 💸 Registrar despesa / investimento"><span class="menu-ico" aria-hidden="true">💸</span><span class="menu-txt">Registrar despesa / investimento</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesaHistorico" data-nav-label="💰 Investimentos › 📜 Histórico"><span class="menu-ico" aria-hidden="true">📜</span><span class="menu-txt">Histórico</span></button><button type="button" data-nav-tab="invest" data-nav-target="expenseSettings" data-nav-label="💰 Investimentos › 🏷️ Tipos de lançamento"><span class="menu-ico" aria-hidden="true">🏷️</span><span class="menu-txt">Tipos de lançamento</span></button></div></div><div class="menu-group" data-menu-group="financeiro"><button type="button" class="menu-group-btn" data-menu-tab="financeiro" aria-expanded="false">📊 Financeiro<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="financeiro" data-nav-target="secFinPeriodo" data-nav-label="📊 Financeiro › 📋 Resumo do período"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Resumo do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinCaixa" data-nav-label="📊 Financeiro › 💵 Caixa do período"><span class="menu-ico" aria-hidden="true">💵</span><span class="menu-txt">Caixa do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="popup:bills" data-nav-label="📊 Financeiro › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="📊 Financeiro › 💰 Despesas e investimentos"><span class="menu-ico" aria-hidden="true">💰</span><span class="menu-txt">Despesas e investimentos</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinInvest" data-nav-label="📊 Financeiro › 📈 Recuperação do investimento"><span class="menu-ico" aria-hidden="true">📈</span><span class="menu-txt">Recuperação do investimento</span></button></div></div><div class="menu-group" data-menu-group="config"><button type="button" class="menu-group-btn" data-menu-tab="config" aria-expanded="false">⚙️ Configurações<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="config" data-nav-target="popup:products" data-nav-label="⚙️ Configurações › 📦 Produtos"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos</span></button><button type="button" data-nav-tab="config" data-nav-target="feesPanel" data-nav-label="⚙️ Configurações › 💳 Taxas da maquininha (ADM)" data-nav-adm="feesPanel"><span class="menu-ico" aria-hidden="true">💳</span><span class="menu-txt">Taxas da maquininha (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="printerPanel" data-nav-label="⚙️ Configurações › 🖨️ Impressora (ADM)" data-nav-adm="printerPanel"><span class="menu-ico" aria-hidden="true">🖨️</span><span class="menu-txt">Impressora (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="usersPanel" data-nav-label="⚙️ Configurações › 👥 Usuários (ADM)" data-nav-adm="usersPanel"><span class="menu-ico" aria-hidden="true">👥</span><span class="menu-txt">Usuários (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="identityPanel" data-nav-label="⚙️ Configurações › 🏪 Identidade do estabelecimento (ADM)" data-nav-adm="identityPanel"><span class="menu-ico" aria-hidden="true">🏪</span><span class="menu-txt">Identidade do estabelecimento (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="secMinhaSenha" data-nav-label="⚙️ Configurações › 🔑 Trocar minha senha"><span class="menu-ico" aria-hidden="true">🔑</span><span class="menu-txt">Trocar minha senha</span></button><button type="button" data-nav-tab="config" data-nav-target="secBackup" data-nav-label="⚙️ Configurações › 💾 Backup"><span class="menu-ico" aria-hidden="true">💾</span><span class="menu-txt">Backup</span></button></div></div><div class="side-foot"><button type="button" id="menuRefresh"><span class="menu-ico" aria-hidden="true">🔄</span><span class="menu-txt">Atualizar</span></button><button type="button" id="menuLogout"><span class="menu-ico" aria-hidden="true">🚪</span><span class="menu-txt">Sair</span></button></div><div class="side-version">Recanto Santos Amaral · Versão 1.2.7</div></aside><main>
 <section id="inicio"><div class="home-intro"><div><span class="home-kicker">PAINEL OPERACIONAL</span><h1>Bem-vindo ao Recanto Santos Amaral 🌿</h1><p class="muted">Acesse rapidamente as atividades do dia. Os valores e lucros ficam na aba Financeiro.</p></div><button type="button" class="opening-badge" id="homeOrdersBadge" data-go="pedidos">🧾 Nenhum pedido novo</button></div><h2>O que vamos fazer?</h2><div class="quick-grid"><button type="button" class="quick-link" data-go="pedidos"><span class="quick-icon">🧾</span><strong>Pedidos</strong><small>Ver pedidos recebidos e finalizar</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="entrada"><span class="quick-icon">📥</span><strong>Entrada de estoque</strong><small>Registrar mercadorias e reposições</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="saida"><span class="quick-icon">🛒</span><strong>Registrar venda</strong><small>Lançar produtos vendidos no dia</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="invest"><span class="quick-icon">💰</span><strong>Investimentos</strong><small>Registrar gastos e preparativos</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="estoque"><span class="quick-icon">📦</span><strong>Consultar estoque</strong><small>Conferir saldos e produtos</small><span class="quick-arrow">Acessar →</span></button></div><div class="panel home-alerts" id="secAtencao"><div class="toolbar"><h2>Produtos que precisam de atenção</h2><button type="button" id="homeStockBtn">Ver estoque</button></div><div id="alerts"></div></div><div class="panel"><div class="toolbar"><h2>🧾 Contas a pagar</h2><button type="button" id="homeBillsBtn">Ver contas</button></div><div id="homeBills"></div></div></section>
-<section id="pedidos" class="hide"><div class="toolbar"><div><h1>Pedidos</h1><p class="muted">Pedidos lançados pelo garçom na tela <strong>Fazer pedido</strong> (menu Pedidos, ou link com #pedidos). A lista fica embaixo dos filtros e atualiza sozinha a cada 20 segundos; <strong>toque num pedido para abrir o detalhe</strong> (itens, observações, ações e imprimir) numa janela separada. Finalizar baixa o estoque e lança a venda no financeiro uma única vez; cancelar não mexe em nada. No detalhe, o ADM pode <strong>excluir</strong> o pedido (some de vez, diferente de cancelar); excluir finalizado estorna: a venda sai do financeiro e o estoque volta.</p></div><button type="button" class="primary" onclick="showTab('fazerpedido')">🛎️ Fazer pedido</button></div>
+<section id="pedidos" class="hide"><div class="toolbar"><div><h1>Pedidos</h1><p class="muted">Pedidos lançados pelo garçom na tela <strong>Fazer pedido</strong> (menu Pedidos, ou link com #pedidos). A lista fica embaixo dos filtros e atualiza sozinha a cada 20 segundos; <strong>toque num pedido para abrir o detalhe</strong> (itens, observações, ações e imprimir) numa janela separada. Finalizar baixa o estoque e lança a venda no financeiro uma única vez; cancelar não mexe em nada. Pedido aberto é comanda: no detalhe, <strong>➕ Adicionar itens</strong> coloca item novo no mesmo pedido (o garçom também adiciona pelos pedidos recentes dele); se o pedido estiver Pronto, volta para Preparando para a cozinha preparar o complemento, e dá para imprimir o cupom só do complemento. No detalhe, o ADM pode <strong>excluir</strong> o pedido (some de vez, diferente de cancelar); excluir finalizado estorna: a venda sai do financeiro e o estoque volta.</p></div><button type="button" class="primary" onclick="showTab('fazerpedido')">🛎️ Fazer pedido</button></div>
 <div class="order-chips" role="group" aria-label="Filtrar pedidos por status">
 <button type="button" data-order-filter="abertos" aria-pressed="true">Abertos<span class="cat-count"></span></button>
 <button type="button" data-order-filter="novo" aria-pressed="false">Novo<span class="cat-count"></span></button>
@@ -220,8 +228,9 @@ body.so-pedidos [data-nav-target="pedidos"]{display:none}
 </div><div class="order-grid" id="orderList"></div></section>
 <section id="fazerpedido" class="hide"><div class="toolbar"><div><h1>🛎️ Fazer pedido</h1><p class="muted">Tela do garçom/atendente. O pedido enviado aparece na Gestão em Pedidos recebidos, com status Novo.</p></div><button type="button" id="fpBackBtn" class="hide">← Voltar para a Gestão</button></div>
 <div id="fpSentOk" class="fp-ok hide" role="status"></div>
+<div id="fpAppendBanner" class="fp-append-banner hide" role="status"><p id="fpAppendText"></p><button type="button" id="fpAppendCancel">✕ Cancelar e voltar sem adicionar</button></div>
 <div class="fp-layout"><div>
-<div class="panel"><h2>1. Tipo de pedido</h2>
+<div class="panel" id="fpTypePanel"><h2>1. Tipo de pedido</h2>
 <div class="fp-types" role="group" aria-label="Tipo de pedido">
 <button type="button" data-fp-type="mesa" class="active" aria-pressed="true">🪑 Mesa/comanda</button>
 <button type="button" data-fp-type="balcao" aria-pressed="false">🧍 Balcão/retirada</button>
@@ -250,14 +259,14 @@ body.so-pedidos [data-nav-target="pedidos"]{display:none}
 <button type="button" id="fpAvulsoAdd" class="primary">Adicionar item avulso ao pedido</button>
 <div id="fpAvulsoOk" class="fp-avulso-ok hide" role="status"></div>
 <button type="button" id="fpAvulsoVerPedido" class="hide">🧾 Ver o pedido e enviar ↓</button></div></div>
-<div class="panel"><h2>Pedidos recentes</h2>
-<p class="muted">Atualiza sozinho a cada 20 segundos. Dá para imprimir o pedido feito aqui mesmo.</p>
+<div class="panel" id="fpRecentPanel"><h2>Pedidos recentes</h2>
+<p class="muted">Atualiza sozinho a cada 20 segundos. Dá para imprimir o pedido feito aqui mesmo e, em pedido aberto, tocar em <strong>➕ Adicionar itens</strong> para colocar item novo na mesma comanda.</p>
 <label for="fpPrinterWidth">Papel da impressora neste aparelho</label><select id="fpPrinterWidth"><option value="58" selected>58mm</option><option value="80">80mm</option></select>
 <div class="fp-recent" id="fpRecentOrders"></div></div>
 </div>
-<aside class="panel fp-cart"><h2>3. Pedido</h2>
+<aside class="panel fp-cart"><h2 id="fpCartTitle">3. Pedido</h2>
 <div id="fpCartItems"><p class="muted">Toque em “Adicionar” nos produtos.</p></div>
-<label for="fpOrderNote">Observação geral</label>
+<label for="fpOrderNote" id="fpOrderNoteLabel">Observação geral</label>
 <textarea id="fpOrderNote" rows="2" maxlength="300" placeholder="Ex.: sem gelo, entregar junto…"></textarea>
 <div class="fp-total"><span>Total</span><span id="fpCartTotal">R$ 0,00</span></div>
 <button type="button" id="fpSendBtn" class="primary">🛎️ Enviar pedido</button>
@@ -272,7 +281,7 @@ body.so-pedidos [data-nav-target="pedidos"]{display:none}
 <section id="config" class="hide"><h1>Configurações</h1><div id="identityPanel" class="panel hide"><h2>Identidade do estabelecimento (ADM)</h2><form id="identityForm" class="grid"><div class="span2"><label>Nome do estabelecimento</label><input id="businessName" maxlength="70" required></div><div class="span2"><label>Nome abreviado</label><input id="shortName" maxlength="35" required></div><div class="full"><button class="primary">Salvar nome</button></div></form><p class="muted">O nome é sincronizado entre os aparelhos. A logo padrão continua sendo a do Recanto Santos Amaral.</p></div><div id="feesPanel" class="panel hide"><h2>Taxas da maquininha (ADM)</h2><p class="muted">InfinitePay, recebimento em 1 dia útil. Confira a faixa de faturamento no app da InfinitePay e ajuste aqui se mudar. A taxa vale para as vendas registradas depois da alteração.</p><form id="feesForm" class="grid"><div><label>Cartão débito (%)</label><input id="feeDebit" inputmode="decimal" required></div><div><label>Cartão crédito à vista (%)</label><input id="feeCredit" inputmode="decimal" required></div><div class="full"><button class="primary">Salvar taxas</button></div></form><p class="muted">Pix e dinheiro não têm taxa. Vendas antigas registradas só como "Cartão" ficam sem taxa, pois não se sabe se foi débito ou crédito.</p></div><div class="panel" id="secConfigProdutos"><h2>📦 Produtos</h2><p class="muted">Cadastro, preços, fotos e edição de todos os produtos numa tela só, em ícones. Toque num produto para editar tudo e gravar.</p><button id="openProducts" type="button" class="primary">📦 Produtos <span id="productsCount"></span></button><div id="menuImportPanel" class="hide"><h3>🍽️ Cardápio do Recanto</h3><p class="muted">Cadastra os itens do cardápio (porções, peixes, carnes, combo e bebidas) de uma vez. Porções/peixes/carnes/combo entram como <strong>Feito na hora — sem controle de estoque</strong>; bebidas com estoque normal. Item já cadastrado é pulado (não duplica) e o item riscado no cardápio é ignorado. Quem está sem preço legível entra com R$ 0,00 e não dá para pedir até precificar em Produtos.</p><button id="menuImportBtn" type="button" class="primary">🍽️ Importar cardápio do Recanto</button><p id="menuImportStatus" role="status"></p></div></div><div id="usersPanel" class="panel hide"><h2>Gerenciar usuários (ADM)</h2><p class="muted">Usuário comum (garçom/atendente) só acessa a tela Fazer pedido — Gestão, estoque e financeiro são só do ADM. O ADM principal não pode ser renomeado.</p><div id="usersList"></div><h3>Cadastrar usuário</h3><form id="newUserForm" class="grid"><div class="span2"><label>Nome de acesso</label><input id="newUsername" maxlength="35" pattern="[A-Za-z0-9_-]{3,35}" title="3 a 35 letras, números, _ ou -" required></div><div class="span2"><label>Senha inicial (mínimo 10 caracteres)</label><input id="newUserPass" type="password" minlength="10" maxlength="128" required autocomplete="new-password"></div><div class="full"><button class="primary">Cadastrar usuário</button></div></form></div><div class="panel" id="secMinhaSenha"><h2>Trocar minha senha</h2><form id="passwordForm" class="grid"><div class="span2"><label>Senha atual</label><input id="oldPass" type="password" required></div><div class="span2"><label>Nova senha (mínimo 10 caracteres)</label><input id="newPass" type="password" minlength="10" required></div><div class="full"><button class="primary">Alterar senha</button></div></form></div><div id="adminPanel" class="panel hide"><h2>ADM: redefinir senha do operador</h2><form id="resetForm" class="grid"><div class="span2"><label>Nova senha (mínimo 10 caracteres)</label><input id="resetPass" type="password" minlength="10" required></div><div class="full"><button class="primary">Redefinir senha</button></div></form></div><div id="printerPanel" class="panel hide"><h2>🖨️ Impressora de pedidos (ADM)</h2>
 <p class="muted">Imprime o cupom do pedido em impressora térmica. A configuração fica <strong>neste aparelho</strong> (cada aparelho tem a sua). Padrão: papel <strong>58mm</strong>.</p>
 <div class="grid"><div><label for="printerWidth">Largura do papel</label><select id="printerWidth"><option value="58" selected>58mm (32 colunas)</option><option value="80">80mm (48 colunas)</option></select></div>
-<div><label><input type="checkbox" id="printerAuto" style="width:auto"> Imprimir automaticamente pedido novo</label><p class="muted">Desligado por padrão. Se ligar, pedido novo que aparecer na Gestão imprime uma vez só — <strong>só funciona com o painel aberto neste aparelho</strong> e com a impressora conectada.</p></div>
+<div><label><input type="checkbox" id="printerAuto" style="width:auto"> Imprimir automaticamente pedido novo</label><p class="muted">Desligado por padrão. Se ligar, pedido novo que aparecer na Gestão imprime uma vez só, e item adicionado depois numa comanda aberta imprime só o cupom do complemento (o pedido inteiro não reimprime) — <strong>só funciona com o painel aberto neste aparelho</strong> e com a impressora conectada.</p></div>
 <div class="full"><button type="button" id="printerTestBt" class="primary">🖨️ Conectar e testar (Bluetooth)</button> <button type="button" id="printerTestSystem">Imprimir teste pelo sistema</button></div></div>
 <p id="printerStatus" role="status"></p>
 <p class="muted"><strong>Dois jeitos de imprimir:</strong> 1) <strong>Bluetooth direto</strong> — funciona no Chrome do Android/computador com impressora Bluetooth moderna (BLE). Toque em conectar, escolha a impressora na lista e pronto. 2) <strong>Pelo sistema</strong> — se a impressora não aparecer na lista (muita impressora PDV/iFood é Bluetooth clássico, que o navegador não enxerga), pareie ela no aparelho e use o botão “Imprimir pelo sistema”: no Android, instale o app <strong>RawBT</strong>, pareie a impressora nele e escolha o RawBT na tela de impressão; no computador, instale a impressora por USB/Bluetooth e escolha ela. No iPhone o Bluetooth direto não funciona — use pelo sistema.</p></div>
@@ -561,6 +570,48 @@ function orderLinkedSales(d,o){
  let ids=new Set(Array.isArray(o.saleIds)?o.saleIds:[]);
  return (d.sales||[]).filter(x=>x&&((x.orderId&&x.orderId===o.id)||(!x.orderId&&ids.has(x.id))));
 }
+/* Valida itens crus (produto/dose/feito na hora/avulso) e devolve os itens
+   prontos + a necessidade de estoque. Usado ao criar o pedido e ao
+   adicionar itens numa comanda aberta — mesma regra nos dois caminhos. */
+function orderValidateItems(d,rawItems,txt){
+ if(!Array.isArray(rawItems)||!rawItems.length||rawItems.length>100)throw Error('Pedido sem itens.');
+ let need={},items=[];
+ for(let raw of rawItems){
+  if(raw.avulso){ /* item fora do cardápio: sem produto, sem estoque */
+   let nome=txt(raw.name,80),qty=Number(raw.qty),price=Number(raw.price);
+   if(!nome)throw Error('Item avulso precisa de nome.');
+   if(!Number.isFinite(qty)||qty<=0||qty>999)throw Error('Quantidade inválida para '+nome+'.');
+   if(!Number.isFinite(price)||price<=0||price>1e6)throw Error('Informe o preço de venda do item avulso '+nome+'.');
+   let cost=(raw.cost===null||raw.cost===undefined||raw.cost==='')?null:Number(raw.cost);
+   if(cost!==null&&(!Number.isFinite(cost)||cost<0||cost>1e6))throw Error('Custo inválido para '+nome+' (deixe em branco se não souber).');
+   items.push({product:null,avulso:true,name:nome,unit:'un',qty,price:Math.round(price*100)/100,
+    cost:cost===null?null:Math.round(cost*100)/100,note:txt(raw.note,120)});
+   continue}
+  let p=(d.products||[]).find(x=>x.id===raw.product);
+  if(!p)throw Error('Produto do pedido não existe mais no cadastro.');
+  let feito=!!p.feitoNaHora;
+  let dc=(!feito&&raw.dose)?doseConfig(p):null;
+  if(raw.dose&&!dc)throw Error(p.name+' não vende em dose no cadastro.');
+  let qty=Number(raw.qty);
+  if(!Number.isFinite(qty)||qty<=0||qty>999||(raw.dose&&!Number.isInteger(qty)))throw Error('Quantidade inválida para '+p.name+'.');
+  let price=dc?dc.dosePrice:Number(p.price);
+  if(!Number.isFinite(price)||price<=0)throw Error(p.name+' está sem preço de venda. Cadastre o preço antes de pedir.');
+  let it={product:p.id,name:p.name,unit:p.unit,qty,price:Math.round(price*100)/100,note:txt(raw.note,120)};
+  if(feito)it.feitoNaHora=true;
+  if(dc){it.dose=true;it.doseMl=dc.doseMl;it.bottleMl=dc.bottleMl}
+  items.push(it);if(!feito)need[p.id]=(need[p.id]||0)+orderItemNeed(it);
+ }
+ return{items,need};
+}
+/* Estoque para os itens novos: saldo menos TODAS as reservas de pedidos
+   abertos (inclusive a do próprio pedido, ao adicionar na comanda). */
+function orderCheckStock(d,need){
+ let st=calcStock(d),reserved=orderReserved(d);
+ for(let id in need){
+  let p=d.products.find(x=>x.id===id),disp=(st[id]?st[id].qty:0)-(reserved[id]||0);
+  if(need[id]>disp+1e-9)throw Error('Estoque insuficiente para '+p.name+': disponível '+orderNum(Math.max(0,disp))+' '+p.unit+' (já descontando pedidos abertos), pedido pede '+orderNum(need[id])+'.');
+ }
+}
 function orderApply(d,action,v,now,by){
  v=v||{};now=now||new Date().toISOString();
  let actor=String(by||'').slice(0,35); /* quem executa de verdade (who) */
@@ -576,37 +627,8 @@ function orderApply(d,action,v,now,by){
   if(v.type==='mesa'&&!mesa)throw Error('Informe o número da mesa/comanda.');
   if(v.type!=='mesa'&&!nome)throw Error('Informe o nome do cliente.');
   if(v.type==='delivery'&&(!telefone||!endereco))throw Error('Delivery precisa de telefone e endereço.');
-  if(!Array.isArray(v.items)||!v.items.length||v.items.length>100)throw Error('Pedido sem itens.');
-  let st=calcStock(d),reserved=orderReserved(d),need={},items=[];
-  for(let raw of v.items){
-   if(raw.avulso){ /* item fora do cardápio: sem produto, sem estoque */
-    let nome=txt(raw.name,80),qty=Number(raw.qty),price=Number(raw.price);
-    if(!nome)throw Error('Item avulso precisa de nome.');
-    if(!Number.isFinite(qty)||qty<=0||qty>999)throw Error('Quantidade inválida para '+nome+'.');
-    if(!Number.isFinite(price)||price<=0||price>1e6)throw Error('Informe o preço de venda do item avulso '+nome+'.');
-    let cost=(raw.cost===null||raw.cost===undefined||raw.cost==='')?null:Number(raw.cost);
-    if(cost!==null&&(!Number.isFinite(cost)||cost<0||cost>1e6))throw Error('Custo inválido para '+nome+' (deixe em branco se não souber).');
-    items.push({product:null,avulso:true,name:nome,unit:'un',qty,price:Math.round(price*100)/100,
-     cost:cost===null?null:Math.round(cost*100)/100,note:txt(raw.note,120)});
-    continue}
-   let p=(d.products||[]).find(x=>x.id===raw.product);
-   if(!p)throw Error('Produto do pedido não existe mais no cadastro.');
-   let feito=!!p.feitoNaHora;
-   let dc=(!feito&&raw.dose)?doseConfig(p):null;
-   if(raw.dose&&!dc)throw Error(p.name+' não vende em dose no cadastro.');
-   let qty=Number(raw.qty);
-   if(!Number.isFinite(qty)||qty<=0||qty>999||(raw.dose&&!Number.isInteger(qty)))throw Error('Quantidade inválida para '+p.name+'.');
-   let price=dc?dc.dosePrice:Number(p.price);
-   if(!Number.isFinite(price)||price<=0)throw Error(p.name+' está sem preço de venda. Cadastre o preço antes de pedir.');
-   let it={product:p.id,name:p.name,unit:p.unit,qty,price:Math.round(price*100)/100,note:txt(raw.note,120)};
-   if(feito)it.feitoNaHora=true;
-   if(dc){it.dose=true;it.doseMl=dc.doseMl;it.bottleMl=dc.bottleMl}
-   items.push(it);if(!feito)need[p.id]=(need[p.id]||0)+orderItemNeed(it);
-  }
-  for(let id in need){
-   let p=d.products.find(x=>x.id===id),disp=(st[id]?st[id].qty:0)-(reserved[id]||0);
-   if(need[id]>disp+1e-9)throw Error('Estoque insuficiente para '+p.name+': disponível '+orderNum(Math.max(0,disp))+' '+p.unit+' (já descontando pedidos abertos), pedido pede '+orderNum(need[id])+'.');
-  }
+  let {items,need}=orderValidateItems(d,v.items,txt);
+  orderCheckStock(d,need);
   let number=orderNextNumber(d);d.orderSeq=number;
   let total=Math.round(items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100;
   d.orders.push({id:v.clientId||crypto.randomUUID(),number,type:v.type,mesa,nome,telefone,endereco,note:txt(v.note,300),items,total,status:'novo',createdBy:by,at:now,updatedAt:now,history:[{status:'novo',at:now,by}]});
@@ -648,6 +670,40 @@ function orderApply(d,action,v,now,by){
   /* ação antiga da fila sobre pedido já excluído: não ressuscita, não erra */
   if(orderIsDeleted(d,v.id))return false;
   throw Error('Pedido não encontrado (talvez excluído em outro aparelho). Atualize e tente de novo.');
+ }
+ if(action==='orderAppend'){
+  /* Adicionar itens na comanda aberta (mesmo pedido, sem criar outro).
+     Cada adição tem clientId próprio: reaplicar a fila não duplica e
+     dois aparelhos adicionando ao mesmo tempo somam os dois complementos.
+     Pedido excluído cai no tombstone acima (retorna false, não ressuscita);
+     finalizado/cancelado é bloqueado aqui na lógica. */
+  let clientId=txt(v.clientId,100);
+  if(!clientId)throw Error('Complemento sem identificação. Atualize o painel e tente de novo.');
+  let additions=Array.isArray(o.additions)?o.additions:[];
+  if(additions.some(a=>a&&a.id===clientId))return false; /* já aplicado */
+  if((o.items||[]).some(it=>it.additionId===clientId))return false;
+  if(!['novo','preparando','pronto'].includes(o.status))
+   throw Error('Pedido #'+o.number+' está '+(ORDER_LABELS[o.status]||o.status).toLowerCase()
+    +' e não aceita itens novos. Abra um pedido novo para esta mesa/cliente.');
+  let {items,need}=orderValidateItems(d,v.items,txt);
+  orderCheckStock(d,need); /* reserva do próprio pedido já descontada */
+  let statusAntes=o.status;
+  items.forEach(it=>{it.additionId=clientId;it.addedAt=now;it.addedBy=by});
+  o.items=[...(o.items||[]),...items];
+  let note=txt(v.note,300);
+  o.additions=[...additions,{id:clientId,at:now,by,note,items:items.length,
+   total:Math.round(items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100,
+   statusFrom:statusAntes}];
+  if(note)o.note=(o.note?o.note+' • ':'')+note;
+  o.total=Math.round(o.items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100;
+  /* Pronto + item novo = cozinha precisa preparar o complemento:
+     volta para Preparando (a tela avisa antes e depois). */
+  if(o.status==='pronto'){
+   o.status='preparando';
+   o.history=[...(o.history||[]),{status:'preparando',at:now,by,note:'complemento adicionado'}];
+  }
+  o.updatedAt=now;
+  return true;
  }
  if(action==='orderStatus'){
   let next=v.status,flow={novo:'preparando',preparando:'pronto'};
@@ -883,7 +939,7 @@ else if(action==='billTemplateAdd'||action==='billTemplateEdit'||action==='billA
   }
  }
 }
-else if(action==='orderAdd'||action==='orderStatus'||action==='orderCancel'||action==='orderFinalize'||action==='orderDelete'){return orderApply(d,action,v,now,who)}
+else if(action==='orderAdd'||action==='orderAppend'||action==='orderStatus'||action==='orderCancel'||action==='orderFinalize'||action==='orderDelete'){return orderApply(d,action,v,now,who)}
 else if(action==='menuImport'){if(who!=='adm')throw Error('Somente ADM importa o cardápio.');menuImportApply(d,CARDAPIO_RECANTO)}else if(action==='deleteSale'){let alvo=d.sales.find(x=>x.id===v.id);if(alvo&&alvo.orderId)throw Error('Esta venda veio de um pedido finalizado e não pode ser excluída aqui. Para estornar, o ADM exclui o pedido no detalhe dele em Pedidos recebidos: a venda sai do financeiro e o estoque volta.');let before=d.sales.length;d.sales=d.sales.filter(x=>x.id!==v.id);if(d.sales.length===before)return false}else if(action==='deleteExpense'){let before=d.expenses.length;d.expenses=d.expenses.filter(x=>x.id!==v.id);if(d.expenses.length===before)return false}else throw Error('Ação inválida.');return true}
 /* dados-acao:fim */
 async function githubCall(name,...args){if(name==='login'){owner=$('repoOwner').value.trim();repo=$('repoName').value.trim();let typedToken=$('repoToken').value.trim(),saved=loadRememberedConnection(),user=String(args[0]||'').trim().toLowerCase(),pass=String(args[1]||'');if(!/^[\w-]+$/.test(owner)||!/^[\w.-]+$/.test(repo))throw Error('Preencha os dados do GitHub.');if(typedToken)repoToken=typedToken;else if(saved){let unlocked=await unlockRememberedConnection(pass,user);if(!unlocked||unlocked.owner!==owner||unlocked.repo!==repo)throw Error('Não foi possível destravar a conexão salva neste aparelho. Confira a senha e tente de novo, ou informe o token para conectar manualmente.');repoToken=unlocked.token}else repoToken='';if(!repoToken)throw Error('Preencha os dados do GitHub.');let d=await readRemote();if(!authUsers(d).length)throw Error('PRIMEIRO_ACESSO');populateLoginUsers(d.auth);let auth=d.auth[user];if(!auth||!await verifyAuth(pass,auth))throw Error('Usuário ou senha incorretos.');if(legacyUserMigrated||!auth.kdfHash){try{if(!auth.kdfHash)Object.assign(auth,await strongFields(pass));d.revision=(d.revision||0)+1;await writeRemote(d)}catch{}}return {token:'session',user}}
@@ -1066,8 +1122,8 @@ function financial(){let period=$('period').value,date=$('periodDate').value||is
    só ação+payload de lançamento — sem token/senha), tenta de novo sozinho
    (online + backoff) e ao reabrir logado. Senha/usuário seguem síncronos. */
 let serverDb=null,pendingQueue=[],queueLoaded=false,queueRetryTimer=null,queueRetryDelay=3000;
-const PERSIST_ACTIONS=new Set(['billTemplateAdd','billTemplateEdit','billAdd','billEdit','billDelete','billPay','billUnpay','sale','entry','expense','deleteSale','deleteExpense','entryEdit','entryDelete','expenseEdit','product','productEdit','productDelete','stockAdjust','expenseTypeAdd','expenseTypeEdit','expenseTypeDelete','orderAdd','orderStatus','orderCancel','orderFinalize','orderDelete','menuImport']);
-const ACTION_LABELS={billTemplateAdd:'nova conta fixa',billTemplateEdit:'edição de conta fixa',billAdd:'nova conta',billEdit:'edição de conta',billDelete:'exclusão de conta',billPay:'pagamento de conta',billUnpay:'desfazer pagamento',sale:'venda',entry:'entrada',expense:'despesa',deleteSale:'exclusão de venda',deleteExpense:'exclusão de despesa',entryEdit:'edição de entrada',entryDelete:'exclusão de entrada',expenseEdit:'edição de despesa',product:'cadastro de produto',productEdit:'edição de produto',productDelete:'exclusão de produto',stockAdjust:'ajuste de estoque',expenseTypeAdd:'novo tipo de despesa',expenseTypeEdit:'edição de tipo de despesa',expenseTypeDelete:'exclusão de tipo de despesa',orderAdd:'novo pedido',orderStatus:'status do pedido',orderCancel:'cancelamento de pedido',orderFinalize:'finalização de pedido',orderDelete:'exclusão de pedido',menuImport:'importação do cardápio',identity:'identidade',cardFees:'taxas do cartão'};
+const PERSIST_ACTIONS=new Set(['billTemplateAdd','billTemplateEdit','billAdd','billEdit','billDelete','billPay','billUnpay','sale','entry','expense','deleteSale','deleteExpense','entryEdit','entryDelete','expenseEdit','product','productEdit','productDelete','stockAdjust','expenseTypeAdd','expenseTypeEdit','expenseTypeDelete','orderAdd','orderAppend','orderStatus','orderCancel','orderFinalize','orderDelete','menuImport']);
+const ACTION_LABELS={billTemplateAdd:'nova conta fixa',billTemplateEdit:'edição de conta fixa',billAdd:'nova conta',billEdit:'edição de conta',billDelete:'exclusão de conta',billPay:'pagamento de conta',billUnpay:'desfazer pagamento',sale:'venda',entry:'entrada',expense:'despesa',deleteSale:'exclusão de venda',deleteExpense:'exclusão de despesa',entryEdit:'edição de entrada',entryDelete:'exclusão de entrada',expenseEdit:'edição de despesa',product:'cadastro de produto',productEdit:'edição de produto',productDelete:'exclusão de produto',stockAdjust:'ajuste de estoque',expenseTypeAdd:'novo tipo de despesa',expenseTypeEdit:'edição de tipo de despesa',expenseTypeDelete:'exclusão de tipo de despesa',orderAdd:'novo pedido',orderAppend:'complemento do pedido',orderStatus:'status do pedido',orderCancel:'cancelamento de pedido',orderFinalize:'finalização de pedido',orderDelete:'exclusão de pedido',menuImport:'importação do cardápio',identity:'identidade',cardFees:'taxas do cartão'};
 function pendingKey(){return 'recanto_pending_v1:'+owner+'/'+repo}
 function persistQueue(){try{let items=pendingQueue.filter(x=>PERSIST_ACTIONS.has(x.action));if(items.length)localStorage.setItem(pendingKey(),JSON.stringify(items));else localStorage.removeItem(pendingKey())}catch{}}
 function loadPendingQueue(){if(queueLoaded||!owner||!repo)return;queueLoaded=true;try{let items=JSON.parse(localStorage.getItem(pendingKey())||'[]');if(Array.isArray(items))pendingQueue=items.filter(x=>x&&PERSIST_ACTIONS.has(x.action)&&x.payload&&typeof x.payload==='object'&&typeof x.at==='string')}catch{pendingQueue=[]}}
@@ -1103,7 +1159,7 @@ async function flushQueue(){
  if(pendingQueue.length&&!queueRetryTimer)flushQueue();
 }
 function mutate(action,payload){
- if(who&&who!=='adm'&&action!=='orderAdd'){status('Usuário comum só lança pedidos.');alert('Usuário comum só lança pedidos. Gestão, estoque e financeiro são só do ADM.');return null}
+ if(who&&who!=='adm'&&action!=='orderAdd'&&action!=='orderAppend'){status('Usuário comum só lança pedidos.');alert('Usuário comum só lança pedidos e adiciona itens em comanda aberta. Gestão, estoque e financeiro são só do ADM.');return null}
  loadPendingQueue();
  payload={...(payload||{})};if(!payload.clientId)payload.clientId=crypto.randomUUID();
  let at=new Date().toISOString(),trial=structuredClone(db);
@@ -1278,6 +1334,10 @@ let ml=$('menuLogout');if(ml)ml.onclick=()=>{closeMenu(false);$('logout').click(
 /* fazer-pedido:inicio — tela do garçom dentro do index.html.
    Usa os mesmos dados/fila da Gestão: enviar = mutate('orderAdd'). */
 let fpType='mesa',fpCart=new Map(),fpCat='todos';
+/* Modo comanda: adicionar itens num pedido já aberto (sem criar outro).
+   fpAppend={id,origin}; o carrinho/observação do pedido novo em andamento
+   ficam guardados e voltam ao cancelar ou ao terminar o complemento. */
+let fpAppend=null,fpCartGuardado=null,fpNoteGuardada='';
 function fpCategoryOf(p){return PRODUCT_CATEGORIES.some(c=>c[0]===p.category)?p.category:'diversos'}
 function fpAvailable(p,st,reserved){
  if(p.feitoNaHora)return{dose:false,feitoNaHora:true,qty:9999,price:Number(p.price)||0};
@@ -1343,8 +1403,75 @@ function renderFpRecent(){let box=$('fpRecentOrders');if(!box)return;box.replace
   let t=document.createElement('strong');t.textContent='#'+o.number+' — '+orderWhere(o);
   let bd=document.createElement('span');bd.className='fp-badge '+o.status;bd.textContent=ORDER_LABELS[o.status]||o.status;
   let vl=document.createElement('span');vl.textContent=brl(o.total);
-  rowEl.append(t,bd,vl,makePrintButtons(o));box.append(rowEl)}}
-function renderFazerPedido(){renderFpProducts();renderFpRecent()}
+  rowEl.append(t,bd,vl);
+  if(['novo','preparando','pronto'].includes(o.status)){
+   let add=document.createElement('button');add.type='button';add.className='fp-append-btn';
+   add.textContent='➕ Adicionar itens';
+   add.setAttribute('aria-label','Adicionar itens ao pedido '+o.number+', '+orderWhere(o));
+   add.onclick=()=>startOrderAppend(o.id,'recentes');
+   rowEl.append(add)}
+  rowEl.append(makePrintButtons(o));box.append(rowEl)}}
+function renderFazerPedido(){renderFpAppendMode();renderFpProducts();renderFpRecent()}
+/* ---------- modo comanda (adicionar itens no pedido aberto) ---------- */
+function fpAppendOrder(){return fpAppend?(db.orders||[]).find(o=>o.id===fpAppend.id):null}
+function startOrderAppend(orderId,origin){
+ let o=(db.orders||[]).find(x=>x.id===orderId);
+ if(!o||orderIsDeleted(db,orderId)){alert('Este pedido não está mais na lista. Atualize e tente de novo.');return}
+ if(!['novo','preparando','pronto'].includes(o.status)){
+  alert('Pedido #'+o.number+' está '+(ORDER_LABELS[o.status]||o.status).toLowerCase()
+   +' e não aceita itens novos. Abra um pedido novo para esta mesa/cliente.');return}
+ if(!fpAppend){ /* guarda o pedido novo em andamento, sem misturar */
+  fpCartGuardado=fpCart;fpNoteGuardada=$('fpOrderNote')?$('fpOrderNote').value:'';
+  fpCart=new Map();if($('fpOrderNote'))$('fpOrderNote').value='';}
+ fpAppend={id:o.id,origin:origin||'recentes'};
+ if($('fpSentOk'))$('fpSentOk').classList.add('hide');
+ if($('fpSendError'))$('fpSendError').textContent='';
+ renderFpCart();renderFazerPedido();
+ showTab('fazerpedido');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function fpExitAppendMode(){
+ fpAppend=null;
+ fpCart=fpCartGuardado||new Map();fpCartGuardado=null;
+ if($('fpOrderNote'))$('fpOrderNote').value=fpNoteGuardada||'';
+ fpNoteGuardada='';
+ renderFpCart();renderFazerPedido();
+}
+function cancelOrderAppend(){
+ if(!fpAppend)return;
+ let origin=fpAppend.origin,id=fpAppend.id;
+ fpExitAppendMode(); /* volta sem mexer no pedido */
+ if(origin==='gestao'){showTab('pedidos');
+  if(typeof openOrderDetail==='function')openOrderDetail(id)}
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderFpAppendMode(){
+ let banner=$('fpAppendBanner'),send=$('fpSendBtn');
+ let o=fpAppendOrder();
+ if(banner)banner.classList.toggle('hide',!fpAppend);
+ let typePanel=$('fpTypePanel');if(typePanel)typePanel.classList.toggle('hide',!!fpAppend);
+ let recentPanel=$('fpRecentPanel');if(recentPanel)recentPanel.classList.toggle('hide',!!fpAppend);
+ let cartTitle=$('fpCartTitle');
+ if(cartTitle)cartTitle.textContent=fpAppend&&o?('3. Itens novos do Pedido #'+o.number):'3. Pedido';
+ let noteLabel=$('fpOrderNoteLabel');
+ if(noteLabel)noteLabel.textContent=fpAppend?'Observação do complemento':'Observação geral';
+ if(send){
+  send.textContent=fpAppend&&o?('➕ Adicionar ao pedido #'+o.number):'🛎️ Enviar pedido';
+  send.disabled=!!fpAppend&&(!o||!['novo','preparando','pronto'].includes(o.status));
+ }
+ if(!fpAppend||!banner)return;
+ let txt=$('fpAppendText');
+ if(txt){
+  if(!o)txt.textContent='⚠️ Este pedido não está mais na lista (talvez excluído em outro aparelho). Cancele e abra um pedido novo.';
+  else if(!['novo','preparando','pronto'].includes(o.status))
+   txt.textContent='⚠️ Pedido #'+o.number+' — '+orderWhere(o)+' foi '+(ORDER_LABELS[o.status]||o.status).toLowerCase()
+    +' em outro aparelho e não aceita itens novos. Cancele e abra um pedido novo.';
+  else txt.textContent='➕ Adicionando ao Pedido #'+o.number+' — '+orderWhere(o)
+   +' (total atual '+brl(o.total)+', '+(ORDER_LABELS[o.status]||o.status)+'). '
+   +'Escolha só os itens novos; eles entram na mesma comanda.'
+   +(o.status==='pronto'?' Como o pedido está Pronto, ao adicionar ele volta para Preparando, para a cozinha preparar o complemento.':'');
+ }
+}
 /* bindings isolados: um elemento ausente/erro não derruba os outros
    botões desta tela (ex.: HTML antigo em cache com JS novo) */
 function fpBind(id,fn){try{let el=$(id);if(el)el.onclick=fn}catch(e){console.error(e);
@@ -1356,14 +1483,48 @@ try{document.querySelectorAll('[data-fp-type]').forEach(b=>b.onclick=()=>{fpType
  if($('fpFieldNome'))$('fpFieldNome').classList.toggle('hide',fpType==='mesa');
  if($('fpFieldDelivery'))$('fpFieldDelivery').classList.toggle('hide',fpType!=='delivery')})}catch(e){console.error(e)}
 try{if($('fpSearch'))$('fpSearch').addEventListener('input',renderFpProducts)}catch(e){console.error(e)}
-fpBind('fpBackBtn',()=>showTab('pedidos'));
+fpBind('fpBackBtn',()=>{if(fpAppend)cancelOrderAppend();else showTab('pedidos')});
+fpBind('fpAppendCancel',()=>cancelOrderAppend());
+function fpCartPayloadItems(){
+ return [...fpCart.values()].map(it=>it.avulso
+  ?{avulso:true,name:it.name,price:it.price,cost:it.cost,qty:it.qty,note:it.note||''}
+  :{product:it.product,qty:it.qty,dose:!!it.dose,note:it.note||''})}
 fpBind('fpSendBtn',()=>{try{
  if($('fpSendError'))$('fpSendError').textContent='';if($('fpSentOk'))$('fpSentOk').classList.add('hide');
+ let items=fpCartPayloadItems();
+ if(!items.length){$('fpSendError').textContent='Adicione pelo menos um produto.';return}
+ if(fpAppend){ /* complemento na comanda aberta */
+  let antes=fpAppendOrder(),statusAntes=antes?antes.status:'',origin=fpAppend.origin;
+  let payload={id:fpAppend.id,clientId:fpUid(),by:who,
+   note:$('fpOrderNote').value.trim(),items};
+  if(!mutate('orderAppend',payload))return; /* mutate já avisa o erro; carrinho fica */
+  let sent=(db.orders||[]).find(o=>o.id===payload.id);
+  fpExitAppendMode();
+  let ok=$('fpSentOk');
+  ok.textContent='✅ Itens adicionados ao Pedido #'+(sent?sent.number:'')
+   +' ('+(sent?orderWhere(sent):'')+') — novo total '+(sent?brl(sent.total):'')
+   +', status '+(sent?(ORDER_LABELS[sent.status]||sent.status):'')+'.'
+   +(statusAntes==='pronto'?' Voltou de Pronto para Preparando, para a cozinha preparar o complemento.':'');
+  ok.classList.remove('hide');
+  if(sent){
+   let rotulo=document.createElement('div');rotulo.textContent='Cupom só do complemento (para a cozinha):';
+   let pb=makePrintButtons(sent,{complementId:payload.clientId});pb.classList.add('fp-sent-print');
+   let rotulo2=document.createElement('div');rotulo2.textContent='Cupom completo da comanda:';
+   let pb2=makePrintButtons(sent);pb2.classList.add('fp-sent-print');
+   ok.append(document.createElement('br'),rotulo,pb,document.createElement('br'),rotulo2,pb2);
+   if(origin==='gestao'){
+    let voltar=document.createElement('button');voltar.type='button';
+    voltar.textContent='← Voltar para o pedido na Gestão';
+    voltar.onclick=()=>{showTab('pedidos');
+     if(typeof openOrderDetail==='function')openOrderDetail(sent.id)};
+    ok.append(document.createElement('br'),voltar);}
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+  return;
+ }
  let payload={clientId:fpUid(),by:who,type:fpType,mesa:$('fpMesa').value.trim(),
   nome:$('fpNome').value.trim(),telefone:$('fpTelefone').value.trim(),endereco:$('fpEndereco').value.trim(),
-  note:$('fpOrderNote').value.trim(),
-  items:[...fpCart.values()].map(it=>it.avulso?{avulso:true,name:it.name,price:it.price,cost:it.cost,qty:it.qty,note:it.note||''}:{product:it.product,qty:it.qty,dose:!!it.dose,note:it.note||''})};
- if(!payload.items.length){$('fpSendError').textContent='Adicione pelo menos um produto.';return}
+  note:$('fpOrderNote').value.trim(),items};
  if(!mutate('orderAdd',payload))return; /* mutate já avisa o erro */
  let sent=(db.orders||[]).find(o=>o.id===payload.clientId);
  fpCart.clear();$('fpOrderNote').value='';renderFpCart();
@@ -1447,35 +1608,59 @@ function printDateTime(isoTexto){
   let g=t=>(p.find(x=>x.type===t)||{}).value||'';
   return g('day')+'/'+g('month')+'/'+g('year')+' '+g('hour')+':'+g('minute')}catch{return ''}}
 /* Segmentos do cupom: {t:texto, a:'c'|'l', b:negrito, big:fonte dobrada} */
+/* Complemento (itens adicionados depois na comanda aberta): cupom só com
+   os itens daquela adição. opts.complementId identifica a adição. */
+function receiptComplement(order,opts){
+ if(!opts||!opts.complementId)return null;
+ let addition=(order.additions||[]).find(a=>a&&a.id===opts.complementId)||null;
+ let items=(order.items||[]).filter(it=>it.additionId===opts.complementId);
+ return{addition,items,total:Math.round(items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100}}
 function buildReceipt(order,opts){
  opts=opts||{};let cols=printCols(opts.widthMm),seg=[];
+ let comp=receiptComplement(order,opts);
  let add=(t,a,b,big)=>seg.push({t:String(t),a:a||'l',b:!!b,big:!!big});
  let wrap=(t,indent,b)=>printWrap(t,cols,indent).forEach(l=>add(l,'l',b));
  let name=String(opts.business||'RECANTO SANTOS AMARAL').toUpperCase();
  printWrap(name,cols).forEach(l=>add(l.trim(),'c',true));
- add('Cupom de pedido','c');
+ add(comp?'Cupom de complemento':'Cupom de pedido','c');
  add('='.repeat(cols));
  if(opts.reprint)add('** REIMPRESSÃO **','c',true);
  if(order.status==='cancelado')add('** CANCELADO **','c',true,true);
+ if(comp)add('COMPLEMENTO','c',true,true);
  add('PEDIDO #'+order.number,'c',true,true);
  if(order.type==='mesa')wrap('Mesa/comanda: '+order.mesa,'',true);
  else if(order.type==='delivery'){wrap('Delivery: '+order.nome,'',true);
   if(order.telefone)wrap('Tel.: '+order.telefone);
   if(order.endereco)wrap('Endereço: '+order.endereco)}
  else wrap('Balcão/retirada: '+order.nome,'',true);
- add('Data: '+printDateTime(order.at));
- if(order.createdBy)add('Lançado por: '+order.createdBy);
+ if(comp){
+  add('Adicionado em: '+printDateTime((comp.addition&&comp.addition.at)||order.at));
+  let quem=(comp.addition&&comp.addition.by)||'';
+  if(quem)add('Adicionado por: '+quem);
+ }else{
+  add('Data: '+printDateTime(order.at));
+  if(order.createdBy)add('Lançado por: '+order.createdBy);
+ }
  add('Status: '+(PRINT_STATUS_LABELS[order.status]||order.status));
  add('-'.repeat(cols));
- (order.items||[]).forEach(it=>{
+ (comp?comp.items:(order.items||[])).forEach(it=>{
   let label=printQty(it.qty)+' x '+it.name+(it.dose?' (dose)':'')+(it.avulso?' (avulso)':'');
   printLineLR(label,printMoney(it.qty*it.price).replace('R$ ',''),cols).forEach(l=>add(l));
   if(it.qty!==1)add('   '+printQty(it.qty)+' x '+printMoney(it.price));
   if(it.note)wrap('>> OBS: '+it.note,'   ',true);
+  /* no cupom completo, item de complemento fica identificado */
+  if(!comp&&it.addedAt)wrap('+ adicionado '+printDateTime(it.addedAt).slice(11)
+   +(it.addedBy?' por '+it.addedBy:''),'   ');
  });
  add('-'.repeat(cols));
- if(order.note)wrap('OBS GERAL: '+order.note,'',true);
- printLineLR('TOTAL',printMoney(order.total),cols).forEach(l=>add(l,'l',true));
+ if(comp){
+  if(comp.addition&&comp.addition.note)wrap('OBS DO COMPLEMENTO: '+comp.addition.note,'',true);
+  printLineLR('TOTAL DO COMPLEMENTO',printMoney(comp.total),cols).forEach(l=>add(l,'l',true));
+  wrap('Total da comanda: '+printMoney(order.total));
+ }else{
+  if(order.note)wrap('OBS GERAL: '+order.note,'',true);
+  printLineLR('TOTAL',printMoney(order.total),cols).forEach(l=>add(l,'l',true));
+ }
  if(order.status==='finalizado'&&order.pay)add('Pagamento: '+(PRINT_PAY_LABELS[order.pay]||order.pay));
  add('='.repeat(cols));
  add('Obrigado!','c');
@@ -1536,6 +1721,26 @@ function selectAutoPrintOrders(orders,printedList,attemptedIds,sinceMs){
  return (orders||[]).filter(o=>o.status==='novo'&&!printed.has(o.id)&&!attempted.has(o.id)
   &&Date.parse(o.at)>=(sinceMs||0))
   .slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)))}
+/* Chave de "já impresso" do complemento, separada da do pedido inteiro:
+   imprimir o completo não marca o complemento como reimpressão e vice-versa
+   (o completo impresso marca os complementos que ele já continha). */
+function complementPrintKey(orderId,additionId){return orderId+':comp:'+additionId}
+/* Complementos que a auto-impressão deve imprimir agora: adições recentes
+   em comanda aberta, ainda não impressas nem tentadas nesta sessão.
+   O pedido novo em si NÃO reimprime por causa de complemento. */
+function selectAutoPrintComplements(orders,printedList,attemptedKeys,sinceMs){
+ let printed=new Set(printedList||[]),attempted=new Set(attemptedKeys||[]),out=[];
+ for(let o of orders||[]){
+  if(!['novo','preparando','pronto'].includes(o.status))continue;
+  for(let a of o.additions||[]){
+   if(!a||!a.id)continue;
+   let key=complementPrintKey(o.id,a.id);
+   if(printed.has(key)||attempted.has(key))continue;
+   if(Date.parse(a.at)<(sinceMs||0))continue;
+   out.push({order:o,addition:a,key});
+  }
+ }
+ return out.sort((x,y)=>String(x.addition.at).localeCompare(String(y.addition.at)))}
 function btErrorMessage(e){
  let name=(e&&e.name)||'',msg=String((e&&e.message)||e||'');
  if(/sem suporte|not supported|bluetooth.*indispon/i.test(msg))return msg;
@@ -1612,17 +1817,27 @@ async function sendToPrinter(bytes,allowPairing){
   if(semResposta&&ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(chunk);
   else await ch.writeValue(chunk);
   await new Promise(r=>setTimeout(r,30))}}
-function receiptOpts(order){
+function receiptOpts(order,extra){
+ extra=extra||{};
+ let key=extra.complementId?complementPrintKey(order.id,extra.complementId):order.id;
  return{widthMm:printPrefs.widthMm,business:(db&&db.name)||'RECANTO SANTOS AMARAL',
-  reprint:printedIds().includes(order.id)}}
+  complementId:extra.complementId||'',reprint:printedIds().includes(key)}}
+/* Completo impresso contém os complementos existentes: marca todos para a
+   auto-impressão não repetir o complemento que já saiu no cupom completo. */
+function markOrderPrinted(order,extra){
+ if(extra&&extra.complementId){markPrinted(complementPrintKey(order.id,extra.complementId));return}
+ markPrinted(order.id);
+ (order.additions||[]).forEach(a=>{if(a&&a.id)markPrinted(complementPrintKey(order.id,a.id))})}
 function printOrderBluetooth(order,opts){
  opts=opts||{};
+ let comp=!!opts.complementId;
  let run=async()=>{
   try{
-   printerMsg('Imprimindo pedido #'+order.number+'…');
-   await sendToPrinter(receiptEscPos(order,receiptOpts(order)),opts.allowPairing!==false);
-   markPrinted(order.id);
-   printerMsg('✅ Pedido #'+order.number+' impresso'+(printPrefs.deviceName?' em '+printPrefs.deviceName:'')+'.');
+   printerMsg('Imprimindo '+(comp?'complemento do ':'')+'pedido #'+order.number+'…');
+   await sendToPrinter(receiptEscPos(order,receiptOpts(order,opts)),opts.allowPairing!==false);
+   markOrderPrinted(order,opts);
+   printerMsg('✅ '+(comp?'Complemento do pedido':'Pedido')+' #'+order.number+' impresso'
+    +(printPrefs.deviceName?' em '+printPrefs.deviceName:'')+'.');
    return true;
   }catch(e){
    printChar=null;
@@ -1631,27 +1846,30 @@ function printOrderBluetooth(order,opts){
    return false}};
  printQueue=printQueue.then(run,run);
  return printQueue}
-function printOrderSystem(order){
+function printOrderSystem(order,opts){
+ opts=opts||{};
  let area=$('printArea'),pre=$('printPre');
  if(!area||!pre){alert('Área de impressão não encontrada. Recarregue o painel.');return}
- pre.textContent=receiptPlainText(order,receiptOpts(order));
+ pre.textContent=receiptPlainText(order,receiptOpts(order,opts));
  area.className='print-'+printPrefs.widthMm;
  document.body.classList.add('printing-receipt');
  let done=()=>{document.body.classList.remove('printing-receipt');
   window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
- setTimeout(()=>{window.print();markPrinted(order.id);
-  printerMsg('Cupom do pedido #'+order.number+' enviado para a impressão do sistema ('+printPrefs.widthMm+'mm).');
+ setTimeout(()=>{window.print();markOrderPrinted(order,opts);
+  printerMsg('Cupom '+(opts.complementId?'do complemento ':'')+'do pedido #'+order.number
+   +' enviado para a impressão do sistema ('+printPrefs.widthMm+'mm).');
   setTimeout(done,1000)},50)}
-function makePrintButtons(order){
+function makePrintButtons(order,opts){
+ opts=opts||{};
  let wrap=document.createElement('span');wrap.className='print-btns';
  let bt=document.createElement('button');bt.type='button';bt.className='print-bt';
- bt.textContent='🖨️ Imprimir (Bluetooth)';
- bt.onclick=()=>printOrderBluetooth(order);
+ bt.textContent=opts.complementId?'🖨️ Imprimir complemento (Bluetooth)':'🖨️ Imprimir (Bluetooth)';
+ bt.onclick=()=>printOrderBluetooth(order,opts);
  let sys=document.createElement('button');sys.type='button';sys.className='print-sys';
- sys.textContent='Imprimir pelo sistema';
+ sys.textContent=opts.complementId?'Imprimir complemento pelo sistema':'Imprimir pelo sistema';
  sys.title='Para impressora instalada no sistema, USB ou app RawBT no Android';
- sys.onclick=()=>printOrderSystem(order);
+ sys.onclick=()=>printOrderSystem(order,opts);
  wrap.append(bt,sys);return wrap}
 function samplePrintOrder(){return{id:'teste',number:0,type:'mesa',mesa:'TESTE',status:'novo',
  at:new Date().toISOString(),createdBy:who||'adm',note:'Teste de impressão',
@@ -1668,8 +1886,16 @@ function maybeAutoPrint(orders){
  if(!printPrefs.auto||who!=='adm')return;
  let fila=selectAutoPrintOrders(orders,printedIds(),[...printAttempted],PRINT_SESSION_START);
  for(let o of fila){printAttempted.add(o.id);
+  /* o completo já contém os complementos existentes: não repetir depois */
+  (o.additions||[]).forEach(a=>{if(a&&a.id)printAttempted.add(complementPrintKey(o.id,a.id))});
   printOrderBluetooth(o,{allowPairing:false,silent:true}).then(ok=>{
-   if(!ok)printerMsg('🖨️ Pedido #'+o.number+' novo, mas a auto-impressão falhou. Confira a impressora e use o botão Imprimir no pedido. Painel continua normal.')})}}
+   if(!ok)printerMsg('🖨️ Pedido #'+o.number+' novo, mas a auto-impressão falhou. Confira a impressora e use o botão Imprimir no pedido. Painel continua normal.')})}
+ /* Complemento em comanda aberta: imprime SÓ o complemento, uma vez.
+    O pedido inteiro não reimprime por causa de item adicionado. */
+ let comps=selectAutoPrintComplements(orders,printedIds(),[...printAttempted],PRINT_SESSION_START);
+ for(let c of comps){printAttempted.add(c.key);
+  printOrderBluetooth(c.order,{allowPairing:false,silent:true,complementId:c.addition.id}).then(ok=>{
+   if(!ok)printerMsg('🖨️ Complemento do pedido #'+c.order.number+', mas a auto-impressão falhou. Confira a impressora e use o botão de imprimir complemento. Painel continua normal.')})}}
 function initPrinterUI(){
  syncPrinterControls();
  for(let id of['printerWidth','fpPrinterWidth']){let e=$(id);if(!e)continue;
@@ -1680,7 +1906,7 @@ function initPrinterUI(){
   printPrefs.auto=auto.checked;savePrintPrefs();
   if(auto.checked){
    /* não imprime o que já estava na tela: marca o backlog como visto */
-   (db.orders||[]).forEach(o=>markPrinted(o.id));printAttempted.clear();
+   (db.orders||[]).forEach(o=>markOrderPrinted(o));printAttempted.clear();
    printerMsg('Auto-impressão ligada neste aparelho. Vou conectar na impressora para deixar pronta…');
    try{await connectPrinter(true);
     printerMsg('✅ Auto-impressão ligada'+(printPrefs.deviceName?' em '+printPrefs.deviceName:'')+'. Pedido novo imprime uma vez, com o painel aberto neste aparelho.')}
@@ -1765,7 +1991,21 @@ function renderOrderDetail(){
  meta.textContent=orderTime(o)+(o.createdBy?' • lançado por '+o.createdBy:'')+(o.type==='delivery'?' • '+o.telefone+' • '+o.endereco:'');
  body.append(where,meta);
  let items=document.createElement('div');items.className='order-items';
+ let additions=(o.additions||[]).filter(a=>a&&a.id);
+ let additionById={};additions.forEach(a=>additionById[a.id]=a);
+ let grupoAtual=null;
  (o.items||[]).forEach(it=>{
+  /* itens adicionados depois ficam agrupados e identificados */
+  let grupo=it.additionId||'';
+  if(grupo&&grupo!==grupoAtual){
+   grupoAtual=grupo;
+   let a=additionById[grupo]||{at:it.addedAt,by:it.addedBy};
+   let head=document.createElement('div');head.className='order-addition-head';
+   let hora='';try{hora=new Date(a.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch{}
+   head.textContent='➕ Adicionado'+(hora?' às '+hora:'')+(a.by?' por '+a.by:'')
+    +(a.note?' — '+a.note:'');
+   items.append(head);
+  }
   let rowEl=document.createElement('div');rowEl.className='order-item';
   let nm=document.createElement('span');
   nm.textContent=num(it.qty)+' × '+it.name+(it.dose?' (dose)':'')+(it.avulso?' (avulso)':'')+(it.feitoNaHora?' (feito na hora)':'');
@@ -1795,9 +2035,28 @@ function renderOrderDetail(){
   let can=document.createElement('button');can.type='button';can.className='order-cancel';
   can.textContent='✕ Cancelar pedido';
   can.onclick=()=>{if(confirm('Cancelar o pedido #'+o.number+' ('+orderWhere(o)+', '+brl(o.total)+')?\n\nEstoque e financeiro não são mexidos.'))mutate('orderCancel',{id:o.id})};
-  acts.append(fin,can);body.append(acts);}
+  acts.append(fin,can);body.append(acts);
+  /* comanda aberta: adicionar itens sem criar outro pedido */
+  let addActs=document.createElement('div');addActs.className='order-actions';
+  let addBtn=document.createElement('button');addBtn.type='button';addBtn.className='primary order-append-btn';
+  addBtn.textContent='➕ Adicionar itens';
+  addBtn.onclick=()=>{closeOrderDetail();startOrderAppend(o.id,'gestao')};
+  addActs.append(addBtn);body.append(addActs);
+  if(o.status==='pronto'){let hint=document.createElement('p');hint.className='muted';
+   hint.textContent='Adicionar itens num pedido Pronto volta ele para Preparando, para a cozinha preparar o complemento.';
+   body.append(hint)}
+ }
  let pacts=document.createElement('div');pacts.className='order-actions print-actions';
  pacts.append(makePrintButtons(o));body.append(pacts);
+ /* reimprimir só um complemento (cupom completo continua acima) */
+ (o.additions||[]).filter(a=>a&&a.id).forEach(a=>{
+  let hora='';try{hora=new Date(a.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch{}
+  let rotulo=document.createElement('p');rotulo.className='muted';
+  rotulo.textContent='Complemento adicionado'+(hora?' às '+hora:'')+(a.by?' por '+a.by:'')+':';
+  body.append(rotulo);
+  let cacts=document.createElement('div');cacts.className='order-actions print-actions';
+  cacts.append(makePrintButtons(o,{complementId:a.id}));body.append(cacts);
+ });
  /* Excluir pedido: só ADM (a lógica também bloqueia o garçom).
     Diferente de cancelar, some de vez e não fica no histórico. */
  if(who==='adm'){
