@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.1)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.2)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -121,8 +121,9 @@ o painel avisa e continua normal, e você imprime pelo botão.
 
 ITEM AVULSO (FORA DO CARDÁPIO)
 -------------------------------
-Na tela Fazer pedido, o botão "+ Item avulso" adiciona algo
-que não está cadastrado nos produtos: nome, preço, quantidade
+Na tela Fazer pedido, o bloco "Item fora do cardápio
+(avulso)" já vem aberto, sem precisar tocar para abrir:
+preencha nome, preço, quantidade
 e observação (custo é opcional — deixe em branco se não
 souber). Entra no pedido, no total e no cupom como os outros,
 mas não mexe no estoque. Ao finalizar, entra no financeiro
