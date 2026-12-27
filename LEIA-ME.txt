@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.1)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -86,6 +86,48 @@ que ficou logado. O botão Sair apaga a sessão do aparelho. Se o
 token for revogado ou o usuário excluído, o painel pede login de
 novo e os lançamentos pendentes continuam guardados no aparelho
 para subir depois do login.
+
+IMPRIMIR O PEDIDO (IMPRESSORA TÉRMICA 58MM)
+--------------------------------------------
+Todo pedido feito tem dois botões de imprimir, um do lado do
+outro: na Gestão (Pedidos recebidos, inclusive finalizado e
+cancelado, marcado no cupom) e na tela do garçom (pedidos
+recentes e logo depois de enviar). O papel padrão é 58mm;
+se a sua impressora for 80mm, troque em Configurações ->
+Impressora (ADM) — a escolha fica guardada neste aparelho.
+
+Jeito 1 — "Imprimir (Bluetooth)": no Chrome do Android ou do
+computador, toque no botão e escolha a impressora na lista
+(só na primeira vez; depois ele reconecta sozinho). Funciona
+com impressora Bluetooth moderna. Ligue a impressora, deixe
+perto e com papel.
+
+Jeito 2 — "Imprimir pelo sistema": se a impressora NÃO
+aparecer na lista do Bluetooth, não é erro seu: muita
+impressora de PDV/iFood usa um Bluetooth mais antigo que o
+navegador não enxerga. Nesse caso: no Android, instale o app
+gratuito RawBT, pareie a impressora dentro dele e, ao tocar
+em "Imprimir pelo sistema", escolha o RawBT na tela que abre.
+No computador, instale a impressora por USB ou Bluetooth e
+escolha ela na tela de impressão. No iPhone o Bluetooth
+direto não funciona — use este jeito 2.
+
+Auto-impressão (opcional, desligada por padrão): em
+Configurações -> Impressora, ligando "Imprimir
+automaticamente pedido novo", cada pedido novo que aparecer
+na Gestão imprime uma vez só. Só funciona com o painel
+aberto neste aparelho e a impressora conectada; se falhar,
+o painel avisa e continua normal, e você imprime pelo botão.
+
+ITEM AVULSO (FORA DO CARDÁPIO)
+-------------------------------
+Na tela Fazer pedido, o botão "+ Item avulso" adiciona algo
+que não está cadastrado nos produtos: nome, preço, quantidade
+e observação (custo é opcional — deixe em branco se não
+souber). Entra no pedido, no total e no cupom como os outros,
+mas não mexe no estoque. Ao finalizar, entra no financeiro
+como venda avulsa com o nome digitado; sem custo informado,
+o lucro dessa venda aparece como "—" (não inventamos custo).
 
 OBSERVAÇÕES
 -----------
