@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.1)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -128,6 +128,10 @@ souber). Entra no pedido, no total e no cupom como os outros,
 mas não mexe no estoque. Ao finalizar, entra no financeiro
 como venda avulsa com o nome digitado; sem custo informado,
 o lucro dessa venda aparece como "—" (não inventamos custo).
+Ao tocar em "Adicionar item avulso ao pedido", aparece na hora
+uma confirmação verde logo abaixo do botão ("entrou no pedido"
++ total atualizado) e o botão "Ver o pedido e enviar", que rola
+até o bloco 3. Pedido. O preço aceita 5, 5,00, 5.00 ou R$ 5,00.
 
 OBSERVAÇÕES
 -----------
