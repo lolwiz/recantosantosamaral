@@ -1,7 +1,7 @@
 {
   "name": "Recanto Santos Amaral",
   "short_name": "Recanto",
-  "description": "Gestão e pedidos do Recanto Santos Amaral",
+  "description": "Painel do Recanto Santos Amaral: gestão e pedidos num lugar só",
   "lang": "pt-BR",
   "start_url": "index.html",
   "scope": "./",

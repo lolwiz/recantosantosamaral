@@ -1,18 +1,28 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.0)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.1)
 ================================================================
 
-DOIS LINKS, TUDO SEPARADO
--------------------------
-1) Gestão (pedidos recebidos, estoque, produtos, financeiro, contas):
-   https://lolwiz.github.io/recantosantosamaral/
-2) Fazer pedidos (tela do garçom/atendente):
-   https://lolwiz.github.io/recantosantosamaral/pedidos.html
+UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
+-------------------------------------
+https://lolwiz.github.io/recantosantosamaral/
 
-A tela de pedidos NÃO mostra estoque, financeiro nem configurações —
-só monta e envia o pedido (mesa/comanda, balcão/retirada ou delivery).
-O pedido aparece na Gestão em "Pedidos", com status
-Novo -> Preparando -> Pronto -> Finalizado (ou Cancelado).
-A lista atualiza sozinha a cada 20 segundos.
+É um HTML só, com duas áreas separadas pelo login:
+
+- ADM entra e cai na GESTÃO: pedidos recebidos, estoque, produtos,
+  financeiro e contas a pagar. No menu Pedidos -> Fazer pedido (ou
+  no botão "Fazer pedido" da tela de Pedidos) o ADM também lança
+  pedido, e volta pelo botão "Voltar para a Gestão".
+- Usuário comum (garçom/atendente) entra e cai direto na tela
+  FAZER PEDIDO. Ele NÃO abre Gestão, estoque, financeiro nem
+  configurações: o menu dele só mostra Fazer pedido, e a navegação
+  para as outras telas é bloqueada. Usuário comum só lança pedido.
+
+Atalho para o celular do garçom (salvar como favorito/ícone):
+https://lolwiz.github.io/recantosantosamaral/#pedidos
+Esse link abre direto na tela Fazer pedido depois do login.
+
+O pedido enviado aparece na Gestão em "Pedidos" (Pedidos
+recebidos), com status Novo -> Preparando -> Pronto -> Finalizado
+(ou Cancelado). A lista atualiza sozinha a cada 20 segundos.
 
 Ao FINALIZAR um pedido na Gestão (escolhendo Pix, Dinheiro ou Cartão),
 o painel baixa o estoque e lança a venda no financeiro UMA ÚNICA VEZ,
@@ -29,17 +39,17 @@ ONDE FICAM OS DADOS
   financeiro e senhas (só o resumo criptografado) ficam lá.
 - Nenhuma senha e nenhum token ficam gravados no código.
 
-PRIMEIRO ACESSO (FAZER UMA VEZ, NA GESTÃO)
-------------------------------------------
-1. Abra a Gestão. Informe usuário "adm" e uma senha qualquer e toque
-   em Entrar; na tela de conexão, informe o proprietário do GitHub
-   (lolwiz), o repositório "recantosantosamaral-dados" e o token
-   (como criar: abaixo).
+PRIMEIRO ACESSO (FAZER UMA VEZ, COMO ADM)
+-----------------------------------------
+1. Abra o link do painel. Informe usuário "adm" e uma senha
+   qualquer e toque em Entrar; na tela de conexão, informe o
+   proprietário do GitHub (lolwiz), o repositório
+   "recantosantosamaral-dados" e o token (como criar: abaixo).
 2. Como ainda não há usuários, o painel pede para CRIAR a senha do
    ADM (mínimo 10 caracteres). Quem fizer isso primeiro vira o ADM —
    faça você mesmo, antes de passar o link para a equipe.
 3. Depois, em Configurações -> Usuários (ADM), crie o usuário do
-   garçom/atendente. É esse usuário que entra na tela de pedidos.
+   garçom/atendente. Esse usuário só enxerga a tela Fazer pedido.
 4. Cadastre os produtos (Configurações -> Produtos, com preço e
    custo) e as entradas de estoque. O painel começa ZERADO:
    nenhum produto, conta ou valor vem cadastrado.
@@ -61,7 +71,7 @@ token restrito SÓ ao repositório de dados:
 4. Permissions -> Repository permissions -> Contents:
    "Read and write". Não precisa de mais nada.
 5. Generate token e copie. Cole o token na tela de conexão do
-   painel (Gestão ou Pedidos) no aparelho da equipe.
+   painel no aparelho da equipe.
    NUNCA mande o token por mensagem nem cole em outro lugar.
 6. Sinal de que deu certo: o painel abre, mostra "Sincronizado" e
    o arquivo recanto-dados.json aparece/atualiza no repositório
@@ -71,19 +81,19 @@ SESSÃO NOS APARELHOS
 --------------------
 Depois de conectar, o aparelho fica logado por 30 dias, renovando a
 cada uso (fechar a aba não desloga). Use só em aparelho da equipe:
-quem abrir o painel nesse aparelho entra direto. O botão Sair apaga
-a sessão do aparelho (vale para Gestão e Pedidos, que compartilham
-a mesma sessão). Se o token for revogado ou o usuário excluído, o
-painel pede login de novo e os lançamentos pendentes continuam
-guardados no aparelho para subir depois do login.
+quem abrir o painel nesse aparelho entra direto, na área do usuário
+que ficou logado. O botão Sair apaga a sessão do aparelho. Se o
+token for revogado ou o usuário excluído, o painel pede login de
+novo e os lançamentos pendentes continuam guardados no aparelho
+para subir depois do login.
 
 OBSERVAÇÕES
 -----------
-- Os links ficam fora dos resultados de busca (noindex), mas isso
+- O link fica fora dos resultados de busca (noindex), mas isso
   não é senha: compartilhe só com a equipe.
 - Produto que vende em dose: cadastre a dose no produto (Gestão) e
-  na tela de pedidos ele entra como dose, com preço da dose e baixa
-  proporcional da garrafa ao finalizar.
+  na tela Fazer pedido ele entra como dose, com preço da dose e
+  baixa proporcional da garrafa ao finalizar.
 - Produto sem preço ou sem estoque não pode ser pedido.
 - Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
   (sem senhas).
