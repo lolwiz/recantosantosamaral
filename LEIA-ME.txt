@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.7)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.8)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -28,7 +28,8 @@ Ao FINALIZAR um pedido na Gestão (escolhendo Pix, Dinheiro ou Cartão),
 o painel baixa o estoque e lança a venda no financeiro UMA ÚNICA VEZ,
 mesmo se finalizar em dois aparelhos ao mesmo tempo. Pedido cancelado
 não mexe em estoque nem em financeiro. Pedido aberto reserva o
-estoque: não dá para pedir mais do que tem disponível.
+estoque só para exibição do disponível: NÃO bloqueia pedir mais
+do que tem (ver "SEM ESTOQUE NÃO TRAVA A VENDA" abaixo).
 
 ONDE FICAM OS DADOS
 -------------------
@@ -175,8 +176,8 @@ OBSERVAÇÕES
 - Produto que vende em dose: cadastre a dose no produto (Gestão) e
   na tela Fazer pedido ele entra como dose, com preço da dose e
   baixa proporcional da garrafa ao finalizar.
-- Produto sem preço não pode ser pedido. Sem estoque também não,
-  exceto o marcado "Feito na hora — sem controle de estoque".
+- Produto sem preço não pode ser pedido (botão cinza "Sem preço";
+  toque nele e o painel explica). Sem estoque PODE: ver abaixo.
 - Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
   (sem senhas).
 
@@ -210,7 +211,7 @@ Cancelar volta sem mexer em nada — e se você tinha um pedido
 novo em andamento no carrinho, ele fica guardado e volta.
 
 Ao adicionar: o total da comanda recalcula, o estoque dos
-itens novos já fica reservado (não vende o que não tem) e os
+itens novos já fica reservado para exibição (sem bloquear) e os
 itens entram identificados no detalhe ("➕ Adicionado às
 HH:MM por quem"). Se o pedido estava PRONTO, ele volta para
 PREPARANDO, para a cozinha preparar o complemento — a tela
@@ -229,3 +230,22 @@ sozinho uma vez; o pedido inteiro não reimprime.
 Garçom/atendente pode adicionar itens (é o trabalho dele),
 mas continua sem acesso à Gestão. Dois aparelhos adicionando
 ao mesmo tempo somam os dois complementos, sem duplicar.
+
+SEM ESTOQUE NÃO TRAVA A VENDA (v1.2.8)
+-------------------------------------
+Produto COM preço pode ser adicionado ao pedido/comanda mesmo
+com estoque zero ou insuficiente: o cartão mostra o aviso
+"⚠️ Sem estoque — pode adicionar mesmo assim" e o botão
+"+ Adicionar" continua verde e ativo. Enviar o pedido, adicionar
+complemento na comanda, finalizar e a venda direta funcionam
+sem estoque — nada trava por estoque.
+
+Ao finalizar/vender, o saldo do produto pode ficar NEGATIVO.
+No Estoque ele aparece em vermelho ("⚠️ Estoque negativo —
+lançar entrada"): é o sinal para lançar a entrada que faltou.
+Lançou a entrada, o saldo regulariza sozinho. Excluir um pedido
+finalizado estorna e devolve o saldo ao valor anterior.
+
+Produto SEM preço continua bloqueado: botão cinza "Sem preço",
+e o ADM precifica em Estoque (toque no produto) antes de pedir.
+"Feito na hora" continua sem baixar estoque, como antes.
