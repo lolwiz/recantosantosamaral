@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.3.0)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.3.1)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -275,3 +275,19 @@ As telas de operação não trazem mais parágrafos de manual:
 Pedidos, Fazer pedido, Financeiro e Configurações mostram só
 título, botões e avisos curtos na hora de agir. A explicação
 completa de cada recurso continua neste LEIA-ME.
+
+FOTOS DAS BEBIDAS (v1.3.1)
+--------------------------
+As fotos de catálogo das bebidas já vêm pesquisadas e conferidas
+(marca e tamanho) dentro do painel. Quando o ADM abre o painel,
+elas entram sozinhas nas bebidas que estão SEM foto e sincronizam
+para os outros aparelhos — não precisa tocar em nenhum botão.
+Aparece só um aviso curto com quantas fotos entraram.
+
+Foto que já existe nunca é trocada pelo automático. Se você
+trocar ou remover a foto de uma bebida na edição do produto, o
+automático respeita a sua escolha e não coloca a foto de volta.
+Bebida sem foto conferida (marca/tamanho incerto) continua com a
+ilustração da categoria, até você colocar uma foto na edição.
+Porções, peixes, carnes e combo NÃO recebem foto automática.
+Garçom/atendente não dispara essa escrita: só o ADM, ao abrir.
