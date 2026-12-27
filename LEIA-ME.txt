@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.8)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.9)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -249,3 +249,22 @@ finalizado estorna e devolve o saldo ao valor anterior.
 Produto SEM preço continua bloqueado: botão cinza "Sem preço",
 e o ADM precifica em Estoque (toque no produto) antes de pedir.
 "Feito na hora" continua sem baixar estoque, como antes.
+
+BOTÃO FLUTUANTE DE ENVIAR PEDIDO (v1.2.9)
+-----------------------------------------
+Na tela Fazer pedido, assim que entra o primeiro item no
+carrinho aparece um botão fixo no rodapé da tela, com a
+quantidade de itens e o total (ex.: "Enviar pedido - 3 itens -
+R$ 42,00"). Toque nele para enviar de onde você estiver, sem
+precisar descer até o bloco "3. Pedido" — o botão de enviar
+de lá continua existindo e faz a mesma coisa.
+
+Carrinho vazio: o botão flutuante fica escondido. No modo
+comanda (adicionar itens num pedido aberto), ele vira
+"Adicionar ao pedido #n" com o total só do complemento.
+
+Se faltar mesa/comanda, nome do cliente ou telefone/endereço
+do delivery, o envio não sai pela metade: a tela rola até o
+campo que falta, avisa e espera você preencher. Toque duplo
+não duplica o pedido. O botão só aparece na tela Fazer pedido
+e some quando uma janela (modal) está aberta por cima.
