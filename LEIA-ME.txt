@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.4)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.5)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -176,3 +176,5 @@ OBSERVAÇÕES
   exceto o marcado "Feito na hora — sem controle de estoque".
 - Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
   (sem senhas).
+
+PEDIDOS RECEBIDOS (v1.2.5): a lista fica embaixo dos filtros, com cartões compactos (número, mesa/cliente, hora, status, total e quantidade de itens). Toque num pedido para abrir o detalhe numa janela separada, com itens, observações, total, pagamento, ações de status/finalizar/cancelar e imprimir. Fechar volta para a lista no mesmo filtro; a atualização de 20 segundos não fecha o detalhe aberto.
