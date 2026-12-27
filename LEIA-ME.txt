@@ -1,0 +1,89 @@
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.0)
+================================================================
+
+DOIS LINKS, TUDO SEPARADO
+-------------------------
+1) Gestão (pedidos recebidos, estoque, produtos, financeiro, contas):
+   https://lolwiz.github.io/recantosantosamaral/
+2) Fazer pedidos (tela do garçom/atendente):
+   https://lolwiz.github.io/recantosantosamaral/pedidos.html
+
+A tela de pedidos NÃO mostra estoque, financeiro nem configurações —
+só monta e envia o pedido (mesa/comanda, balcão/retirada ou delivery).
+O pedido aparece na Gestão em "Pedidos", com status
+Novo -> Preparando -> Pronto -> Finalizado (ou Cancelado).
+A lista atualiza sozinha a cada 20 segundos.
+
+Ao FINALIZAR um pedido na Gestão (escolhendo Pix, Dinheiro ou Cartão),
+o painel baixa o estoque e lança a venda no financeiro UMA ÚNICA VEZ,
+mesmo se finalizar em dois aparelhos ao mesmo tempo. Pedido cancelado
+não mexe em estoque nem em financeiro. Pedido aberto reserva o
+estoque: não dá para pedir mais do que tem disponível.
+
+ONDE FICAM OS DADOS
+-------------------
+- Código (público): repositório "recantosantosamaral" no GitHub.
+  Copiar o código NÃO dá acesso aos dados.
+- Dados (privado): repositório "recantosantosamaral-dados",
+  arquivo "recanto-dados.json". Produtos, estoque, pedidos,
+  financeiro e senhas (só o resumo criptografado) ficam lá.
+- Nenhuma senha e nenhum token ficam gravados no código.
+
+PRIMEIRO ACESSO (FAZER UMA VEZ, NA GESTÃO)
+------------------------------------------
+1. Abra a Gestão. Informe usuário "adm" e uma senha qualquer e toque
+   em Entrar; na tela de conexão, informe o proprietário do GitHub
+   (lolwiz), o repositório "recantosantosamaral-dados" e o token
+   (como criar: abaixo).
+2. Como ainda não há usuários, o painel pede para CRIAR a senha do
+   ADM (mínimo 10 caracteres). Quem fizer isso primeiro vira o ADM —
+   faça você mesmo, antes de passar o link para a equipe.
+3. Depois, em Configurações -> Usuários (ADM), crie o usuário do
+   garçom/atendente. É esse usuário que entra na tela de pedidos.
+4. Cadastre os produtos (Configurações -> Produtos, com preço e
+   custo) e as entradas de estoque. O painel começa ZERADO:
+   nenhum produto, conta ou valor vem cadastrado.
+5. Confira as taxas da maquininha em Configurações -> Taxas
+   (ADM): os valores iniciais são débito 0,85% e crédito 2,89%;
+   ajuste para a sua maquininha antes de vender no cartão.
+
+TOKEN DO GITHUB (A CHAVE DOS DADOS)
+----------------------------------
+O token é a chave-mestra: quem tem o token tem os dados. Crie um
+token restrito SÓ ao repositório de dados:
+1. No GitHub, clique na sua foto (canto superior direito) ->
+   Settings -> Developer settings -> Personal access tokens ->
+   Fine-grained tokens -> Generate new token.
+2. Nome: "Recanto dados". Expiração: escolha o prazo (sem expiração
+   é prático, mas se vazar vale até você revogar manualmente).
+3. Repository access: "Only select repositories" ->
+   "recantosantosamaral-dados".
+4. Permissions -> Repository permissions -> Contents:
+   "Read and write". Não precisa de mais nada.
+5. Generate token e copie. Cole o token na tela de conexão do
+   painel (Gestão ou Pedidos) no aparelho da equipe.
+   NUNCA mande o token por mensagem nem cole em outro lugar.
+6. Sinal de que deu certo: o painel abre, mostra "Sincronizado" e
+   o arquivo recanto-dados.json aparece/atualiza no repositório
+   privado.
+
+SESSÃO NOS APARELHOS
+--------------------
+Depois de conectar, o aparelho fica logado por 30 dias, renovando a
+cada uso (fechar a aba não desloga). Use só em aparelho da equipe:
+quem abrir o painel nesse aparelho entra direto. O botão Sair apaga
+a sessão do aparelho (vale para Gestão e Pedidos, que compartilham
+a mesma sessão). Se o token for revogado ou o usuário excluído, o
+painel pede login de novo e os lançamentos pendentes continuam
+guardados no aparelho para subir depois do login.
+
+OBSERVAÇÕES
+-----------
+- Os links ficam fora dos resultados de busca (noindex), mas isso
+  não é senha: compartilhe só com a equipe.
+- Produto que vende em dose: cadastre a dose no produto (Gestão) e
+  na tela de pedidos ele entra como dose, com preço da dose e baixa
+  proporcional da garrafa ao finalizar.
+- Produto sem preço ou sem estoque não pode ser pedido.
+- Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
+  (sem senhas).

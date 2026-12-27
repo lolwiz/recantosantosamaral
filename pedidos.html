@@ -1,0 +1,432 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Recanto Santos Amaral — Pedidos</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#55602e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#43301c;background:#faf3e3}
+header{background:linear-gradient(120deg,#fffaf0,#f6ecd4);border-bottom:1px solid #e3d5b8;padding:10px 3%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header img{width:52px;height:52px;object-fit:contain}
+.brand{font-weight:900;font-size:20px;color:#4e3319}.brand small{display:block;font-size:12px;color:#7a6a4f;font-weight:700}
+.actions{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #ddcdaa;border-radius:9px;background:#fff;color:#4e3319;padding:10px 13px;font-weight:700}
+button.primary{background:#55602e;color:#fff;border-color:#55602e}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:18px auto;padding:0 14px 40px}
+.panel{background:#fff;border:1px solid #e8dcbf;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 4px 14px #4a341f10}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}
+.muted{color:#7a6a4f}.hide{display:none!important}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddcdaa;border-radius:9px;font:inherit;background:#fff}
+.login{max-width:450px;margin:5vh auto;padding:16px}.login img{width:min(250px,80%);display:block;margin:0 auto 8px}
+.login h1{text-align:center}.login button.primary{width:100%;margin-top:16px}
+#loginError,#sendError{color:#9b3020;font-weight:700}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.types button{padding:13px 6px}.types button.active{background:#55602e;color:#fff;border-color:#55602e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.chips button{border-radius:999px;padding:8px 13px}.chips button.active{background:#55602e;color:#fff;border-color:#55602e}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
+.prod{background:#fff;border:1px solid #e8dcbf;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.prod img{width:100%;height:104px;object-fit:contain;background:#fffaf0;border-radius:10px}
+.prod .ph{height:104px;display:grid;place-items:center;background:#f3e8cd;border-radius:10px;font-size:40px}
+.prod strong{line-height:1.25}.price{font-weight:900;color:#55602e;font-size:17px}
+.avail{font-size:12.5px;color:#7a6a4f}.avail.out{color:#9b3020;font-weight:800}
+.prod button{margin-top:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.cart{position:sticky;top:86px}
+.cart-item{border-bottom:1px dashed #ddcdaa;padding:9px 0}
+.cart-row{display:flex;align-items:center;gap:7px}
+.cart-row strong{flex:1;line-height:1.25}
+.qty{display:flex;align-items:center;gap:4px}.qty button{padding:5px 10px}
+.qty input{width:58px;padding:6px;text-align:center}
+.cart-item input.obs{margin-top:6px;padding:8px;font-size:13.5px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;color:#4e3319;margin:13px 0}
+#sendBtn{width:100%;padding:15px;font-size:16.5px}
+.ok{background:#eef0d8;border:1px solid #c9cf9a;border-radius:11px;padding:12px;font-weight:750;margin-bottom:12px}
+.recent{display:grid;gap:8px}
+.recent-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fffaf0;border:1px solid #e8dcbf;border-radius:11px;padding:10px 12px}
+.badge{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:850;background:#f0e3c2}
+.badge.novo{background:#f7e3b3}.badge.preparando{background:#e6e8c8}.badge.pronto{background:#55602e;color:#fff}
+.badge.cancelado{background:#f3d7d2;color:#8a2a20}
+.version{font-size:11px;color:#9a8a68;text-align:center;margin-top:16px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.cart{position:static}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div id="loginScreen" class="login"><div class="panel">
+<img src="logo.svg" alt="Logo Recanto Santos Amaral">
+<h1>Pedidos</h1><p class="muted" style="text-align:center">Tela do garçom/atendente — Recanto Santos Amaral</p>
+<form id="loginForm">
+<label for="loginUser">Usuário</label><input id="loginUser" value="adm" maxlength="35" required autocomplete="username">
+<label for="loginPass">Senha</label><input id="loginPass" type="password" required autocomplete="current-password">
+<div id="connectionFields" class="hide">
+<label for="repoOwner">GitHub: proprietário</label><input id="repoOwner" placeholder="Seu usuário GitHub">
+<label for="repoName">Repositório privado de dados</label><input id="repoName" value="recantosantosamaral-dados">
+<label for="repoToken">Token fine-grained (Contents: Read and write)</label>
+<input id="repoToken" type="password" autocomplete="off" placeholder="Cole o token (só na primeira vez neste aparelho)">
+<p class="muted">Neste aparelho você fica logado por 30 dias, renovando a cada uso. Use só em aparelho da equipe: quem abrir aqui entra direto. Sair apaga a sessão (também da gestão, neste aparelho).</p>
+</div>
+<button class="primary" type="submit">Entrar</button>
+<p id="loginError" role="alert"></p>
+</form></div></div>
+
+<div id="shell" class="hide">
+<header><img src="logo.svg" alt="Logo Recanto Santos Amaral">
+<div class="brand">Recanto Santos Amaral<small>Pedidos — tela do garçom</small></div>
+<div class="actions"><span id="who" class="muted"></span><span id="syncIndicator" class="muted" role="status">…</span>
+<button type="button" id="refreshBtn">Atualizar</button>
+<button type="button" onclick="location.href='index.html'">Gestão</button>
+<button type="button" id="logoutBtn">Sair</button></div></header>
+<main>
+<div id="sentOk" class="ok hide" role="status"></div>
+<div class="layout"><div>
+<section class="panel"><h2>1. Tipo de pedido</h2>
+<div class="types" role="group" aria-label="Tipo de pedido">
+<button type="button" data-type="mesa" class="active" aria-pressed="true">🪑 Mesa/comanda</button>
+<button type="button" data-type="balcao" aria-pressed="false">🧍 Balcão/retirada</button>
+<button type="button" data-type="delivery" aria-pressed="false">🛵 Delivery</button></div>
+<div id="fieldMesa"><label for="mesa">Número da mesa/comanda</label><input id="mesa" maxlength="20" placeholder="Ex.: 5"></div>
+<div id="fieldNome" class="hide"><label for="nome">Nome do cliente</label><input id="nome" maxlength="80" placeholder="Nome"></div>
+<div id="fieldDelivery" class="hide"><div class="grid2">
+<div><label for="telefone">Telefone/WhatsApp</label><input id="telefone" maxlength="30" placeholder="(00) 00000-0000"></div>
+<div><label for="endereco">Endereço</label><input id="endereco" maxlength="200" placeholder="Rua, número, bairro"></div>
+</div></div></section>
+
+<section class="panel"><h2>2. Produtos</h2>
+<input id="search" type="search" placeholder="🔎 Buscar produto" aria-label="Buscar produto">
+<div class="chips" id="catChips" role="group" aria-label="Categorias"></div>
+<div class="products" id="productGrid"></div>
+<p class="muted hide" id="productsEmpty">Nenhum produto cadastrado ainda. Cadastre produtos e estoque na Gestão primeiro.</p>
+</section>
+
+<section class="panel"><h2>Pedidos recentes</h2>
+<p class="muted">Atualiza sozinho a cada 20 segundos.</p>
+<div class="recent" id="recentOrders"></div></section>
+</div>
+
+<aside class="panel cart"><h2>3. Pedido</h2>
+<div id="cartItems"><p class="muted">Toque em “Adicionar” nos produtos.</p></div>
+<label for="orderNote">Observação geral</label>
+<textarea id="orderNote" rows="2" maxlength="300" placeholder="Ex.: sem gelo, entregar junto…"></textarea>
+<div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+<button type="button" id="sendBtn" class="primary">🛎️ Enviar pedido</button>
+<p id="sendError" role="alert"></p>
+<p class="muted">O estoque só baixa quando a gestão finalizar e receber. Pedido aberto já reserva o estoque para não vender o que não tem.</p>
+</aside></div>
+<p class="version">Recanto Santos Amaral · Pedidos · Versão 1.0</p>
+</main></div>
+<script>
+let repoToken='',owner='',repo='',remoteSha='',who='',db=null,serverDb=null,busy=false;
+const SESSION_KEY='recanto_session_v1',LEGACY_SESSION_KEY='recanto_session_v0',SESSION_MS=30*24*60*60*1000;
+const PREFILL_KEY='recanto_prefill_v1',REMEMBERED_KEY='recanto_remembered_connection_v1';
+const $=id=>document.getElementById(id);
+const brl=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
+const utf8=s=>new TextEncoder().encode(s);
+function b64(s){let bytes=utf8(s),out='';for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(out)}
+function from64(s){let raw=atob(s.replace(/\s/g,'')),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+async function hash(pass,salt){let b=await crypto.subtle.digest('SHA-256',utf8(salt+':'+pass));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function hexBytes(hex){let out=new Uint8Array(hex.length/2);for(let i=0;i<out.length;i++)out[i]=parseInt(hex.substr(i*2,2),16);return out}
+function bytesHex(bytes){return Array.from(bytes).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function verifyAuth(pass,auth){if(!auth||typeof auth!=='object')return false;
+ if(auth.kdfHash&&auth.kdfSalt){let iter=Number(auth.kdfIter);
+  if(!Number.isInteger(iter)||iter<100000||iter>2000000||!/^[0-9a-f]+$/i.test(auth.kdfSalt))return false;
+  let key=await crypto.subtle.importKey('raw',utf8(String(pass||'')),'PBKDF2',false,['deriveBits']);
+  let bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hexBytes(auth.kdfSalt),iterations:iter},key,256);
+  return bytesHex(new Uint8Array(bits))===String(auth.kdfHash).toLowerCase()}
+ return !!(auth.salt&&auth.hash&&await hash(String(pass||''),auth.salt)===auth.hash)}
+function readStored(key){try{let v=JSON.parse(localStorage.getItem(key)||'null');return v&&typeof v==='object'?v:null}catch{return null}}
+function validSession(v){return !!(v&&typeof v==='object'&&/^[\w-]+$/.test(v.owner||'')&&/^[\w.-]+$/.test(v.repo||'')&&/^[a-z0-9_-]{3,35}$/i.test(v.user||'')&&typeof v.token==='string'&&v.token.length>=10&&v.token.length<=500&&!/\s/.test(v.token)&&Number.isFinite(v.expires)&&v.expires>Date.now()&&v.expires<=Date.now()+SESSION_MS+24*60*60*1000)}
+function rememberSession(){try{if(who&&owner&&repo&&repoToken)localStorage.setItem(SESSION_KEY,JSON.stringify({v:2,user:who,owner,repo,token:repoToken,expires:Date.now()+SESSION_MS}))}catch{}}
+function forgetSession(){try{localStorage.removeItem(SESSION_KEY)}catch{}try{sessionStorage.removeItem(LEGACY_SESSION_KEY);sessionStorage.removeItem('recanto_user')}catch{}}
+function restoreSession(){let v=readStored(SESSION_KEY);if(!validSession(v)){if(v)forgetSession();return false}
+ owner=v.owner;repo=v.repo;repoToken=v.token;who=String(v.user).toLowerCase();rememberSession();return true}
+function b64Bytes(v){if(typeof v!=='string'||v.length>2000||!/^[A-Za-z0-9+/]+={0,2}$/.test(v))return null;try{return Uint8Array.from(atob(v),c=>c.charCodeAt(0))}catch{return null}}
+async function unlockRemembered(pass,user){let v=readStored(REMEMBERED_KEY);
+ if(!v||v.v!==2||v.user!==String(user||'').trim().toLowerCase()||!(v.expires>Date.now()))return null;
+ try{let base=await crypto.subtle.importKey('raw',utf8(String(pass||'')),'PBKDF2',false,['deriveKey']);
+  let key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64Bytes(v.salt),iterations:v.iter},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64Bytes(v.iv)},key,b64Bytes(v.data));
+  let out=JSON.parse(new TextDecoder().decode(plain));
+  return out&&typeof out.token==='string'?out:null}catch{return null}}
+async function api(method,body){let url=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/recanto-dados.json`;
+ let r=await fetch(url,{method,headers:{Authorization:'Bearer '+repoToken,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ let data=await r.json().catch(()=>({}));
+ if(!r.ok){if(r.status===404&&method==='GET')return null;
+  if(r.status===409||r.status===422)throw Error('CONFLITO: outro aparelho alterou os dados.');
+  throw Error('GitHub '+r.status+': '+(data.message||'verifique token, repositório e permissões'))}
+ return data}
+async function readRemote(){let r=await api('GET');if(!r)return null;remoteSha=r.sha;return JSON.parse(from64(r.content))}
+async function writeRemote(d){let body={message:'Recanto Santos Amaral: atualizar dados',content:b64(JSON.stringify(d)),branch:'main'};
+ if(remoteSha)body.sha=remoteSha;let r=await api('PUT',body);remoteSha=r.content.sha;return d}
+function calcStock(d){let m={};(d.products||[]).forEach(p=>m[p.id]={qty:0,cost:Number.isFinite(p.initialCost)&&p.initialCost>0?p.initialCost:0});
+ [...(d.entries||[]).map(x=>({...x,kind:0})),...(d.sales||[]).map(x=>({...x,kind:1})),...(d.adjustments||[]).map(x=>({...x,kind:2}))]
+ .sort((a,b)=>String(a.at).localeCompare(String(b.at))||a.kind-b.kind).forEach(x=>{let t=m[x.product];if(!t)return;
+  if(x.kind===0){let old=t.qty*t.cost;t.qty+=x.qty;t.cost=t.qty?(old+x.qty*x.unitCost)/t.qty:0}
+  else if(x.kind===2){t.qty=Math.max(0,t.qty+(x.delta||0));if(Number.isFinite(x.costTo)&&t.qty>0)t.cost=x.costTo}
+  else t.qty=Math.max(0,t.qty-x.qty)});return m}
+function doseConfig(p){if(!p)return null;let bottleMl=Number(p.bottleMl),doseMl=Number(p.doseMl),dosePrice=Number(p.dosePrice);
+ if(!Number.isFinite(bottleMl)||!Number.isFinite(doseMl)||!Number.isFinite(dosePrice))return null;
+ if(bottleMl<50||bottleMl>10000||doseMl<5||doseMl>bottleMl||dosePrice<0||dosePrice>1e6)return null;
+ return{bottleMl,doseMl,dosePrice}}
+function cardFees(d){let f=(d&&d.cardFees)||{},ok=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100;
+ return{debit:ok(f.debit)?f.debit:0.85,credit:ok(f.credit)?f.credit:2.89}}
+const PRODUCT_CATEGORIES=[['bebidas','Bebidas','🍻'],['porcoes','Porções','🍟'],['doces','Doces','🍬'],['salgados','Salgados','🥟'],['refeicoes','Refeições','🍽️'],['diversos','Diversos','📦']];
+function imgNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function categoryOf(p){return PRODUCT_CATEGORIES.some(c=>c[0]===p.category)?p.category:'diversos'}
+/* pedidos:puro:inicio — lógica pura dos pedidos (mesma nos dois painéis).
+   Depende de calcStock(d) e doseConfig(p), definidos em cada página.
+   orderApply(d, action, v, now, by): valida e muta d; retorna false quando
+   a ação já estava aplicada (reaplicar a fila nunca duplica). */
+const ORDER_STATUS=['novo','preparando','pronto','finalizado','cancelado'];
+const ORDER_LABELS={novo:'Novo',preparando:'Preparando',pronto:'Pronto',finalizado:'Finalizado',cancelado:'Cancelado'};
+const ORDER_TYPES={mesa:'Mesa/comanda',balcao:'Balcão/retirada',delivery:'Delivery'};
+function orderNum(n){let x=Math.round(Number(n)*1000)/1000;return String(x).replace('.',',')}
+function orderItemNeed(it){return it.dose?it.qty*it.doseMl/it.bottleMl:it.qty}
+function orderReserved(d,exceptId){let m={};(d.orders||[]).filter(o=>['novo','preparando','pronto'].includes(o.status)&&o.id!==exceptId).forEach(o=>(o.items||[]).forEach(it=>{m[it.product]=(m[it.product]||0)+orderItemNeed(it)}));return m}
+function orderWhere(o){return o.type==='mesa'?'Mesa/comanda '+o.mesa:o.type==='delivery'?'Delivery — '+o.nome:'Balcão — '+o.nome}
+function orderApply(d,action,v,now,by){
+ v=v||{};now=now||new Date().toISOString();by=String(v.by||by||'').slice(0,35);
+ if(!Array.isArray(d.orders))d.orders=[];
+ let txt=(x,max)=>String(x||'').trim().slice(0,max);
+ if(action==='orderAdd'){
+  if(v.clientId&&d.orders.some(o=>o.id===v.clientId))return false;
+  if(!ORDER_TYPES[v.type])throw Error('Tipo de pedido inválido.');
+  let mesa=txt(v.mesa,20),nome=txt(v.nome,80),telefone=txt(v.telefone,30),endereco=txt(v.endereco,200);
+  if(v.type==='mesa'&&!mesa)throw Error('Informe o número da mesa/comanda.');
+  if(v.type!=='mesa'&&!nome)throw Error('Informe o nome do cliente.');
+  if(v.type==='delivery'&&(!telefone||!endereco))throw Error('Delivery precisa de telefone e endereço.');
+  if(!Array.isArray(v.items)||!v.items.length||v.items.length>100)throw Error('Pedido sem itens.');
+  let st=calcStock(d),reserved=orderReserved(d),need={},items=[];
+  for(let raw of v.items){
+   let p=(d.products||[]).find(x=>x.id===raw.product);
+   if(!p)throw Error('Produto do pedido não existe mais no cadastro.');
+   let dc=raw.dose?doseConfig(p):null;
+   if(raw.dose&&!dc)throw Error(p.name+' não vende em dose no cadastro.');
+   let qty=Number(raw.qty);
+   if(!Number.isFinite(qty)||qty<=0||qty>999||(raw.dose&&!Number.isInteger(qty)))throw Error('Quantidade inválida para '+p.name+'.');
+   let price=dc?dc.dosePrice:Number(p.price);
+   if(!Number.isFinite(price)||price<=0)throw Error(p.name+' está sem preço de venda. Cadastre o preço antes de pedir.');
+   let it={product:p.id,name:p.name,unit:p.unit,qty,price:Math.round(price*100)/100,note:txt(raw.note,120)};
+   if(dc){it.dose=true;it.doseMl=dc.doseMl;it.bottleMl=dc.bottleMl}
+   items.push(it);need[p.id]=(need[p.id]||0)+orderItemNeed(it);
+  }
+  for(let id in need){
+   let p=d.products.find(x=>x.id===id),disp=(st[id]?st[id].qty:0)-(reserved[id]||0);
+   if(need[id]>disp+1e-9)throw Error('Estoque insuficiente para '+p.name+': disponível '+orderNum(Math.max(0,disp))+' '+p.unit+' (já descontando pedidos abertos), pedido pede '+orderNum(need[id])+'.');
+  }
+  let number=d.orders.reduce((m,o)=>Math.max(m,Number(o.number)||0),0)+1;
+  let total=Math.round(items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100;
+  d.orders.push({id:v.clientId||crypto.randomUUID(),number,type:v.type,mesa,nome,telefone,endereco,note:txt(v.note,300),items,total,status:'novo',createdBy:by,at:now,updatedAt:now,history:[{status:'novo',at:now,by}]});
+  return true;
+ }
+ let o=d.orders.find(x=>x.id===v.id);
+ if(!o)throw Error('Pedido não encontrado (talvez excluído em outro aparelho). Atualize e tente de novo.');
+ if(action==='orderStatus'){
+  let next=v.status,flow={novo:'preparando',preparando:'pronto'};
+  if(o.status===next)return false;
+  if(['pronto','finalizado','cancelado'].includes(o.status)&&['preparando','pronto'].includes(next))return false;
+  if(flow[o.status]!==next)throw Error('Não dá para mover o pedido de '+ORDER_LABELS[o.status]+' para '+(ORDER_LABELS[next]||next)+'.');
+  o.status=next;o.updatedAt=now;o.history=[...(o.history||[]),{status:next,at:now,by}];
+  return true;
+ }
+ if(action==='orderCancel'){
+  if(o.status==='cancelado')return false;
+  if(o.status==='finalizado')throw Error('Pedido já finalizado não pode ser cancelado (estoque e financeiro já foram lançados).');
+  o.status='cancelado';o.updatedAt=now;o.history=[...(o.history||[]),{status:'cancelado',at:now,by}];
+  return true;
+ }
+ if(action==='orderFinalize'){
+  if(o.status==='finalizado')return false;
+  if(o.status==='cancelado')throw Error('Pedido cancelado não pode ser finalizado.');
+  if(!['pix','dinheiro','debito','credito'].includes(v.pay))throw Error('Escolha a forma de pagamento para finalizar.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v.date||'')||isNaN(Date.parse(v.date)))throw Error('Data inválida.');
+  let st=calcStock(d),need={};
+  o.items.forEach(it=>{need[it.product]=(need[it.product]||0)+orderItemNeed(it)});
+  for(let id in need){
+   let p=(d.products||[]).find(x=>x.id===id),disp=st[id]?st[id].qty:0;
+   if(need[id]>disp+1e-9)throw Error('Estoque insuficiente para finalizar: '+(p?p.name:id)+' tem '+orderNum(Math.max(0,disp))+(p?' '+p.unit:'')+' e o pedido precisa de '+orderNum(need[id])+'. Reponha o estoque ou cancele o pedido.');
+  }
+  let cf=(typeof cardFees==='function')?cardFees(d):{debit:0.85,credit:2.89};
+  let feeRate=v.pay==='debito'?cf.debit:v.pay==='credito'?cf.credit:undefined;
+  let saleIds=[];
+  o.items.forEach((it,i)=>{
+   let saleId=o.id+':'+i;saleIds.push(saleId);
+   if(d.sales.some(x=>x.id===saleId))return;
+   let unitCost=st[it.product]?st[it.product].cost:0;
+   let sale=it.dose
+    ?{id:saleId,product:it.product,name:it.name,unit:it.unit,qty:it.qty*it.doseMl/it.bottleMl,price:it.price*it.bottleMl/it.doseMl,unitCost,dose:true,doses:it.qty,doseMl:it.doseMl,bottleMl:it.bottleMl}
+    :{id:saleId,product:it.product,name:it.name,unit:it.unit,qty:it.qty,price:it.price,unitCost};
+   sale.date=v.date;sale.note='Pedido #'+o.number+' — '+orderWhere(o)+(it.note?' • '+it.note:'');
+   sale.pay=v.pay;if(feeRate!==undefined)sale.feeRate=feeRate;
+   sale.orderId=o.id;sale.at=now;
+   d.sales.push(sale);
+  });
+  o.status='finalizado';o.pay=v.pay;o.finalizedAt=now;o.updatedAt=now;o.saleIds=saleIds;
+  o.history=[...(o.history||[]),{status:'finalizado',at:now,by}];
+  return true;
+ }
+ throw Error('Ação de pedido inválida.');
+}
+/* pedidos:puro:fim */
+/* fila local: só orderAdd é desta tela; itens de outras ações (gestão, mesmo
+   aparelho) são preservados intactos no armazenamento. */
+let pendingOrders=[],otherPending=[],queueLoaded=false;
+function pendingKey(){return 'recanto_pending_v1:'+owner+'/'+repo}
+function loadQueue(){if(queueLoaded||!owner||!repo)return;queueLoaded=true;
+ try{let items=JSON.parse(localStorage.getItem(pendingKey())||'[]');
+  if(Array.isArray(items)){pendingOrders=items.filter(x=>x&&x.action==='orderAdd'&&x.payload);
+   otherPending=items.filter(x=>x&&x.action!=='orderAdd')}}catch{pendingOrders=[];otherPending=[]}}
+function persistQueue(){try{let items=[...otherPending,...pendingOrders];
+ if(items.length)localStorage.setItem(pendingKey(),JSON.stringify(items));
+ else localStorage.removeItem(pendingKey())}catch{}}
+function rebuildLocal(){if(!serverDb)return;db=structuredClone(serverDb);
+ if(!Array.isArray(db.orders))db.orders=[];
+ for(let item of pendingOrders){try{orderApply(db,'orderAdd',item.payload,item.at,who)}catch{}}}
+function setSync(t){$('syncIndicator').textContent=t}
+async function flushQueue(){if(busy||!repoToken)return;loadQueue();if(!pendingOrders.length)return;
+ busy=true;setSync('Enviando pedido…');let batch=pendingOrders.slice(),failed=[];
+ try{let conflicts=0;
+  while(true){try{let d=await readRemote();if(!d)throw Error('Dados não encontrados no GitHub.');
+    failed=[];let changed=false;
+    for(let item of batch){try{if(orderApply(d,'orderAdd',item.payload,item.at,who)){d.revision=(d.revision||0)+1;changed=true}}
+     catch(e){failed.push(e.message)}}
+    if(changed)await writeRemote(d);serverDb=d;break}
+   catch(e){if(/CONFLITO/.test(e.message)&&++conflicts<=8){await new Promise(r=>setTimeout(r,300*conflicts));continue}throw e}}
+  pendingOrders=pendingOrders.filter(x=>!batch.includes(x));persistQueue();rebuildLocal();renderAll();
+  setSync('Sincronizado.');
+  if(failed.length)alert('Um pedido não pôde ser enviado sobre a versão mais nova dos dados e foi descartado:\n'+failed.join('\n'));
+ }catch(e){setSync('Sem conexão — pedido guardado neste aparelho e sobe sozinho.');
+  setTimeout(()=>flushQueue(),8000)}
+ finally{busy=false}}
+async function sync(silent){if(busy||!repoToken)return;busy=true;if(!silent)setSync('Atualizando…');
+ try{let d=await readRemote();
+  if(!d||!d.auth||!d.auth[who])throw Error('SESSAO_INVALIDA');
+  serverDb=d;loadQueue();rebuildLocal();rememberSession();renderAll();setSync('Sincronizado.')}
+ catch(e){if(e.message==='SESSAO_INVALIDA'||/^GitHub 401/.test(e.message)){forgetSession();showLogin('Sessão não vale mais. Entre novamente — pedidos pendentes continuam guardados.')}
+  else setSync(e.message)}
+ finally{busy=false}
+ if(pendingOrders.length)flushQueue()}
+function showLogin(msg){$('shell').classList.add('hide');$('loginScreen').classList.remove('hide');
+ if(msg)$('loginError').textContent=msg}
+function showApp(){$('loginScreen').classList.add('hide');$('shell').classList.remove('hide');
+ $('who').textContent=who==='adm'?'ADM':who;sync()}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='Conectando…';
+ let user=$('loginUser').value.trim().toLowerCase(),pass=$('loginPass').value;
+ try{
+  if(!repoToken||who!==user){
+   let typed=$('repoToken').value.trim();
+   if(typed){owner=$('repoOwner').value.trim();repo=$('repoName').value.trim();repoToken=typed}
+   else{let un=await unlockRemembered(pass,user);
+    if(un){owner=un.owner;repo=un.repo;repoToken=un.token}
+    else{$('connectionFields').classList.remove('hide');
+     let pre=readStored(PREFILL_KEY);if(pre&&pre.owner&&!$('repoOwner').value)$('repoOwner').value=pre.owner;
+     throw Error('Primeira vez neste aparelho: informe o proprietário, o repositório de dados e o token abaixo. Depois fica logado por 30 dias.')}}
+  }
+  if(!/^[\w-]+$/.test(owner)||!/^[\w.-]+$/.test(repo))throw Error('Confira proprietário e repositório do GitHub.');
+  let d=await readRemote();
+  if(!d||!d.auth||!Object.keys(d.auth).length)
+   throw Error('Ainda não há usuários nestes dados. O primeiro acesso (criar o ADM) é feito na tela de Gestão.');
+  if(!await verifyAuth(pass,d.auth[user]))throw Error('Usuário ou senha incorretos.');
+  who=user;serverDb=d;queueLoaded=false;loadQueue();rebuildLocal();rememberSession();
+  try{localStorage.setItem(PREFILL_KEY,JSON.stringify({owner,repo,user:who}))}catch{}
+  $('loginPass').value='';$('repoToken').value='';$('loginError').textContent='';showApp();
+ }catch(err){$('loginError').textContent=err.message}};
+$('logoutBtn').onclick=()=>{forgetSession();repoToken='';who='';showLogin('Você saiu. Para entrar de novo, informe usuário, senha e a conexão.');$('connectionFields').classList.remove('hide')};
+$('refreshBtn').onclick=()=>sync();
+/* carrinho */
+let orderType='mesa',cart=new Map(),catFilter='todos';
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{orderType=b.dataset.type;
+ document.querySelectorAll('[data-type]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+ $('fieldMesa').classList.toggle('hide',orderType!=='mesa');
+ $('fieldNome').classList.toggle('hide',orderType==='mesa');
+ $('fieldDelivery').classList.toggle('hide',orderType!=='delivery')});
+function availableOf(p,st,reserved){let disp=(st[p.id]?st[p.id].qty:0)-(reserved[p.id]||0);
+ let dc=doseConfig(p);
+ if(dc)return{dose:true,qty:Math.max(0,Math.floor(disp*dc.bottleMl/dc.doseMl+1e-9)),price:dc.dosePrice};
+ return{dose:false,qty:Math.max(0,disp),price:Number(p.price)||0}}
+function renderProducts(){if(!db)return;let st=calcStock(db),reserved=orderReserved(db);
+ let q=imgNorm($('search').value);
+ let prods=(db.products||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))
+  .filter(p=>(catFilter==='todos'||categoryOf(p)===catFilter)&&(!q||imgNorm(p.name).includes(q)));
+ let chips=$('catChips');chips.replaceChildren();
+ for(let[id,label,icon]of[['todos','Todos','📋'],...PRODUCT_CATEGORIES]){
+  let b=document.createElement('button');b.type='button';b.textContent=icon+' '+label;
+  b.className=catFilter===id?'active':'';b.setAttribute('aria-pressed',catFilter===id?'true':'false');
+  b.onclick=()=>{catFilter=id;renderProducts()};chips.append(b)}
+ let grid=$('productGrid');grid.replaceChildren();
+ $('productsEmpty').classList.toggle('hide',(db.products||[]).length>0);
+ for(let p of prods){let av=availableOf(p,st,reserved);
+  let card=document.createElement('div');card.className='prod';
+  if(p.image){let img=document.createElement('img');img.src=p.image;img.alt='Foto de '+p.name;img.loading='lazy';
+   img.onerror=()=>{let ph=document.createElement('div');ph.className='ph';ph.textContent='🌿';img.replaceWith(ph)};card.append(img)}
+  else{let ph=document.createElement('div');ph.className='ph';ph.textContent='🌿';card.append(ph)}
+  let nm=document.createElement('strong');nm.textContent=p.name;card.append(nm);
+  let pr=document.createElement('span');pr.className='price';
+  pr.textContent=av.price>0?brl(av.price)+(av.dose?' / dose':''):'Sem preço';card.append(pr);
+  let avEl=document.createElement('span');avEl.className='avail'+(av.qty<=0?' out':'');
+  avEl.textContent=av.qty<=0?'Sem estoque':('Disponível: '+num(av.qty)+' '+(av.dose?'dose(s)':p.unit));card.append(avEl);
+  let btn=document.createElement('button');btn.type='button';btn.className='primary';btn.textContent='＋ Adicionar';
+  btn.disabled=av.qty<=0||av.price<=0;
+  btn.onclick=()=>{let key=p.id+(av.dose?':dose':'');
+   let cur=cart.get(key)||{product:p.id,name:p.name,unit:p.unit,qty:0,price:av.price,dose:av.dose,note:''};
+   if(cur.qty+1>av.qty){alert('Estoque insuficiente para '+p.name+': disponível '+num(av.qty)+' '+(av.dose?'dose(s)':p.unit)+'.');return}
+   cur.qty+=1;cart.set(key,cur);renderCart()};
+  card.append(btn);grid.append(card)}}
+function renderCart(){let box=$('cartItems');box.replaceChildren();let total=0;
+ if(!cart.size){box.innerHTML='<p class="muted">Toque em “Adicionar” nos produtos.</p>'}
+ for(let[key,it]of cart){total+=it.qty*it.price;
+  let wrap=document.createElement('div');wrap.className='cart-item';
+  let row=document.createElement('div');row.className='cart-row';
+  let nm=document.createElement('strong');nm.textContent=it.name+(it.dose?' (dose)':'');
+  let qty=document.createElement('span');qty.className='qty';
+  let minus=document.createElement('button');minus.type='button';minus.textContent='−';
+  minus.onclick=()=>{it.qty-=1;if(it.qty<=0)cart.delete(key);renderCart()};
+  let input=document.createElement('input');input.type='number';input.min='0';input.step=it.dose?'1':'0.1';input.value=it.qty;
+  input.setAttribute('aria-label','Quantidade de '+it.name);
+  input.onchange=()=>{let v=Number(input.value);if(!Number.isFinite(v)||v<=0)cart.delete(key);else it.qty=v;renderCart()};
+  let plus=document.createElement('button');plus.type='button';plus.textContent='＋';
+  plus.onclick=()=>{it.qty+=1;renderCart()};
+  qty.append(minus,input,plus);
+  let vl=document.createElement('span');vl.textContent=brl(it.qty*it.price);
+  row.append(nm,qty,vl);wrap.append(row);
+  let obs=document.createElement('input');obs.className='obs';obs.maxLength=120;obs.value=it.note||'';
+  obs.placeholder='Obs. deste item (ex.: sem gelo)';obs.setAttribute('aria-label','Observação de '+it.name);
+  obs.oninput=()=>{it.note=obs.value};wrap.append(obs);box.append(wrap)}
+ $('cartTotal').textContent=brl(total)}
+function renderRecent(){let box=$('recentOrders');if(!box||!db)return;box.replaceChildren();
+ let list=(db.orders||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,10);
+ if(!list.length){box.innerHTML='<p class="muted">Nenhum pedido lançado ainda.</p>';return}
+ for(let o of list){let row=document.createElement('div');row.className='recent-row';
+  let t=document.createElement('strong');t.textContent='#'+o.number+' — '+orderWhere(o);
+  let bd=document.createElement('span');bd.className='badge '+o.status;bd.textContent=ORDER_LABELS[o.status]||o.status;
+  let vl=document.createElement('span');vl.textContent=brl(o.total);
+  row.append(t,bd,vl);box.append(row)}}
+function renderAll(){renderProducts();renderCart();renderRecent()}
+$('search').addEventListener('input',renderProducts);
+$('sendBtn').onclick=()=>{
+ $('sendError').textContent='';$('sentOk').classList.add('hide');
+ let payload={clientId:crypto.randomUUID(),by:who,type:orderType,mesa:$('mesa').value.trim(),
+  nome:$('nome').value.trim(),telefone:$('telefone').value.trim(),endereco:$('endereco').value.trim(),
+  note:$('orderNote').value.trim(),
+  items:[...cart.values()].map(it=>({product:it.product,qty:it.qty,dose:!!it.dose,note:it.note||''}))};
+ if(!payload.items.length){$('sendError').textContent='Adicione pelo menos um produto.';return}
+ let at=new Date().toISOString(),trial=structuredClone(db);
+ try{orderApply(trial,'orderAdd',payload,at,who)}
+ catch(e){$('sendError').textContent=e.message;alert(e.message);return}
+ db=trial;loadQueue();pendingOrders.push({qid:payload.clientId,action:'orderAdd',payload,at});
+ persistQueue();
+ let sent=db.orders.find(o=>o.id===payload.clientId);
+ cart.clear();$('orderNote').value='';renderAll();
+ let ok=$('sentOk');ok.textContent='✅ Pedido #'+(sent?sent.number:'')+' enviado ('+orderWhere(sent||payload)+') — status Novo. A gestão já enxerga na tela Pedidos.';
+ ok.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});
+ flushQueue()};
+setInterval(()=>{if(repoToken&&!document.hidden&&!$('shell').classList.contains('hide'))sync(true)},20000);
+if(restoreSession())showApp();
+else{let pre=readStored(PREFILL_KEY);
+ if(pre&&pre.owner){$('repoOwner').value=pre.owner;$('repoName').value=pre.repo||'recantosantosamaral-dados';if(pre.user)$('loginUser').value=pre.user}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
