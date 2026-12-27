@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.2)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.3)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -133,6 +133,15 @@ Ao tocar em "Adicionar item avulso ao pedido", aparece na hora
 uma confirmação verde logo abaixo do botão ("entrou no pedido"
 + total atualizado) e o botão "Ver o pedido e enviar", que rola
 até o bloco 3. Pedido. O preço aceita 5, 5,00, 5.00 ou R$ 5,00.
+
+SE ALGO DER ERRADO NA TELA
+--------------------------
+A partir da Versão 1.2.3, se algum erro acontecer no painel,
+aparece uma faixa vermelha no topo da tela com a mensagem
+(sem senha nem token). Tire um print dela e mande para quem
+cuida do painel; toque na faixa para fechar. (Na 1.2.2 um erro
+ao reabrir o painel já logado deixava os botões de pedidos sem
+responder, sem avisar nada — corrigido na 1.2.3.)
 
 OBSERVAÇÕES
 -----------
