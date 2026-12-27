@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.9)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.3.0)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -268,3 +268,10 @@ do delivery, o envio não sai pela metade: a tela rola até o
 campo que falta, avisa e espera você preencher. Toque duplo
 não duplica o pedido. O botão só aparece na tela Fazer pedido
 e some quando uma janela (modal) está aberta por cima.
+
+TELAS ENXUTAS (v1.3.0)
+----------------------
+As telas de operação não trazem mais parágrafos de manual:
+Pedidos, Fazer pedido, Financeiro e Configurações mostram só
+título, botões e avisos curtos na hora de agir. A explicação
+completa de cada recurso continua neste LEIA-ME.
