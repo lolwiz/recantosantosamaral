@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.3)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.4)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -50,9 +50,11 @@ PRIMEIRO ACESSO (FAZER UMA VEZ, COMO ADM)
    faça você mesmo, antes de passar o link para a equipe.
 3. Depois, em Configurações -> Usuários (ADM), crie o usuário do
    garçom/atendente. Esse usuário só enxerga a tela Fazer pedido.
-4. Cadastre os produtos (Configurações -> Produtos, com preço e
-   custo) e as entradas de estoque. O painel começa ZERADO:
-   nenhum produto, conta ou valor vem cadastrado.
+4. Importe o cardápio (Configurações -> Produtos ->
+   "Importar cardápio do Recanto", só ADM) ou cadastre os
+   produtos na mão, e lance as entradas de estoque das bebidas.
+   O painel começa ZERADO: nenhum produto vem cadastrado até
+   você importar/cadastrar.
 5. Confira as taxas da maquininha em Configurações -> Taxas
    (ADM): os valores iniciais são débito 0,85% e crédito 2,89%;
    ajuste para a sua maquininha antes de vender no cartão.
@@ -134,6 +136,26 @@ uma confirmação verde logo abaixo do botão ("entrou no pedido"
 + total atualizado) e o botão "Ver o pedido e enviar", que rola
 até o bloco 3. Pedido. O preço aceita 5, 5,00, 5.00 ou R$ 5,00.
 
+CARDÁPIO E PRODUTO FEITO NA HORA
+--------------------------------
+Em Configurações -> Produtos, o botão "Importar cardápio do
+Recanto" (só ADM) cadastra os itens do cardápio de uma vez,
+mostrando antes quantos entram, quantos já existiam (pulados,
+sem duplicar), quantos estão sem preço e quantos têm preço
+incerto na foto. O item riscado no cardápio (Big Rot) é
+ignorado. Rodar de novo não duplica.
+
+Porções, peixes, carnes e combo entram como "Feito na hora —
+sem controle de estoque": dá para pedir sem estoque, não
+reserva nem baixa estoque, e ao finalizar entra no financeiro
+normal. Bebidas entram com controle de estoque normal: lance
+as entradas para poder vender. Item sem preço legível entra
+com R$ 0,00 e NÃO dá para pedir até precificar em Produtos
+(toque no produto, corrija o preço e grave). Na edição do
+produto também dá para ligar/desligar o "Feito na hora" e
+corrigir preço/custo; sem custo cadastrado, o lucro da venda
+aparece como "—" (não inventamos custo).
+
 SE ALGO DER ERRADO NA TELA
 --------------------------
 A partir da Versão 1.2.3, se algum erro acontecer no painel,
@@ -150,6 +172,7 @@ OBSERVAÇÕES
 - Produto que vende em dose: cadastre a dose no produto (Gestão) e
   na tela Fazer pedido ele entra como dose, com preço da dose e
   baixa proporcional da garrafa ao finalizar.
-- Produto sem preço ou sem estoque não pode ser pedido.
+- Produto sem preço não pode ser pedido. Sem estoque também não,
+  exceto o marcado "Feito na hora — sem controle de estoque".
 - Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
   (sem senhas).
