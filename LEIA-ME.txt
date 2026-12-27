@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.5)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.2.6)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -177,4 +177,17 @@ OBSERVAÇÕES
 - Backup: Gestão -> Configurações -> Backup baixa um JSON dos dados
   (sem senhas).
 
-PEDIDOS RECEBIDOS (v1.2.5): a lista fica embaixo dos filtros, com cartões compactos (número, mesa/cliente, hora, status, total e quantidade de itens). Toque num pedido para abrir o detalhe numa janela separada, com itens, observações, total, pagamento, ações de status/finalizar/cancelar e imprimir. Fechar volta para a lista no mesmo filtro; a atualização de 20 segundos não fecha o detalhe aberto.
+PEDIDOS RECEBIDOS (v1.2.5, excluir na v1.2.6): a lista fica embaixo dos filtros, com cartões compactos (número, mesa/cliente, hora, status, total e quantidade de itens). Toque num pedido para abrir o detalhe numa janela separada, com itens, observações, total, pagamento, ações de status/finalizar/cancelar e imprimir. Fechar volta para a lista no mesmo filtro; a atualização de 20 segundos não fecha o detalhe aberto.
+
+EXCLUIR PEDIDO (v1.2.6, só ADM): no detalhe do pedido (toque no
+cartão na lista), o botão "Excluir pedido" apaga o pedido de vez —
+diferente de cancelar, que mantém no histórico. O número do pedido
+excluído não é reaproveitado e o pedido não volta em outro aparelho.
+Pedido novo/preparando/pronto/cancelado: só some e libera a reserva
+de estoque, sem mexer em estoque nem financeiro. Pedido FINALIZADO:
+excluir estorna tudo — a venda sai do financeiro e o estoque volta
+(itens com controle, dose proporcional; avulso e feito na hora não
+mexem no estoque). Se não houver venda vinculada encontrada, nenhuma
+venda é apagada e o painel avisa na confirmação. Garçom/atendente
+não vê o botão e não consegue excluir. Use para apagar pedido de
+teste lançado errado.
