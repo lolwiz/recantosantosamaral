@@ -1,4 +1,4 @@
-RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.3.1)
+RECANTO SANTOS AMARAL — PAINEL DE GESTÃO E PEDIDOS (Versão 1.3.2)
 ================================================================
 
 UM LINK SÓ, TUDO SEPARADO POR USUÁRIO
@@ -291,3 +291,27 @@ Bebida sem foto conferida (marca/tamanho incerto) continua com a
 ilustração da categoria, até você colocar uma foto na edição.
 Porções, peixes, carnes e combo NÃO recebem foto automática.
 Garçom/atendente não dispara essa escrita: só o ADM, ao abrir.
+
+CORRIGIR ITEM DO PEDIDO (v1.3.2)
+-------------------------------
+Lançou item errado numa comanda aberta? Dá para corrigir o item
+sem cancelar o pedido: no detalhe do pedido na Gestão, cada item
+tem "- quantidade +" para ajustar e o botão de lixeira para
+excluir o item (com confirmação mostrando item, quantidade e
+valor). O total recalcula na hora e a reserva de estoque
+acompanha. Item de complemento também corrige, continuando no
+grupo "Adicionado às HH:MM". Zerar a quantidade exclui o item.
+
+Quem pode: o ADM corrige em qualquer pedido aberto (Novo,
+Preparando ou Pronto). O garçom/atendente corrige pelos
+"Pedidos recentes" dele, tocando em "Corrigir itens", mas SÓ
+enquanto o pedido está NOVO — depois que entra em preparo, só
+o ADM, para não virar furo de caixa. Excluir o último item é
+bloqueado: para desfazer o pedido inteiro, cancele ou exclua
+o pedido. Pedido finalizado não edita item (a venda já foi
+lançada): o caminho é o ADM excluir o pedido, que estorna
+tudo. Cancelado também não edita.
+
+Dois aparelhos corrigindo itens diferentes ao mesmo tempo
+somam as correções, sem duplicar. Depois de corrigir, confira
+o cupom: reimprima se a cozinha já tinha recebido o anterior.

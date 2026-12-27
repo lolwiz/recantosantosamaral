@@ -215,6 +215,18 @@ body.so-pedidos [data-nav-target="pedidos"]{display:none}
 .order-addition-head{font-weight:850;color:#55602e;background:#eef0d8;border-radius:8px;padding:6px 9px;margin:8px 0 4px;font-size:13px}
 .order-append-btn{width:100%}
 
+/* corrigir item do pedido aberto: − quantidade ＋ e excluir item */
+.order-item{align-items:center;flex-wrap:wrap}
+.order-item>span:first-child{flex:1;min-width:130px}
+.order-item-edit{display:inline-flex;align-items:center;gap:4px}
+.order-item-edit button{padding:6px 11px;font-weight:850;min-height:38px}
+.order-item-edit .order-item-delete{color:#9b3020}
+.order-item-qty{width:56px;padding:7px 4px;text-align:center;font:inherit;font-weight:800}
+.fp-recent-card{display:grid;gap:0}
+.fp-edit-items{border:1px solid #e8dcbf;border-top:0;border-radius:0 0 11px 11px;background:#fff;padding:6px 12px 10px}
+.fp-edit-items .muted{margin:6px 0 0}
+.fp-edit-items-btn{font-weight:800}
+
 /* sem preço: botão cinza (toque explica); sem estoque continua verde ativo */
 .fp-prod button.fp-add-off{background:#e8e4da;color:#8a7a5f;border:1px solid #d8cfb8;box-shadow:none;font-weight:800}
 /* botão flutuante de enviar pedido: fixo no rodapé, só com item no
@@ -233,7 +245,7 @@ body:has(.modal-open) .fp-float-send{display:none!important}
 .stock-negative{color:#b42318!important;font-weight:900}
 .stock-quantity.negative strong{color:#b42318}
 .stock-badge.negative{background:#fde3e0;color:#b42318}
-</style></head><body><div id="erroBanner" class="hide" role="alert" style="position:fixed;left:10px;right:10px;top:10px;z-index:9999;background:#9b3020;color:#fff;border-radius:12px;padding:12px 14px;font:700 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)"></div><script>window.__mostrarErro=function(e){try{var b=document.getElementById("erroBanner");if(!b)return;var m=String((e&&e.message)||e||"erro desconhecido").replace(/[A-Za-z0-9_\-]{30,}/g,"…").slice(0,180);b.textContent="⚠️ Erro no painel: "+m+" — tire um print desta mensagem. Toque para fechar.";b.classList.remove("hide");b.onclick=function(){b.classList.add("hide")}}catch(_){}};window.addEventListener("error",function(ev){window.__mostrarErro(ev.error||ev.message)});window.addEventListener("unhandledrejection",function(ev){window.__mostrarErro(ev.reason)});</script><div id="loginScreen" class="login"><div class="panel"><img src="logo.svg" alt="Logo Recanto Santos Amaral"><h1 id="loginTitle">Recanto Santos Amaral</h1><form id="loginForm"><label>Usuário</label><input id="loginUser" value="adm" maxlength="35" required autocomplete="username" list="loginSuggestions"><datalist id="loginSuggestions"><option value="adm"></option></datalist><label>Senha</label><div class="password-field"><input id="loginPass" type="password" required autocomplete="current-password"><button type="button" class="password-eye" data-password-eye="loginPass" aria-controls="loginPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Entrar</button><button type="button" id="changeConnection" class="hide">Usar outra conexão GitHub</button></form><p class="muted">Esqueceu a senha? O ADM pode redefinir em Configurações.</p><p id="loginError" role="alert"></p></div></div><div id="connectionScreen" class="login hide"><div class="panel"><h2>Conectar dados do GitHub</h2><p class="muted">Agora informe o acesso ao repositório privado para concluir a autenticação e sincronizar.</p><form id="connectionForm"><label>GitHub: proprietário</label><input id="repoOwner" required placeholder="Seu usuário GitHub"><label>Repositório privado de dados</label><input id="repoName" required value="recantosantosamaral-dados"><label>Token fine-grained (Contents: Read and write)</label><input id="repoToken" type="password" required autocomplete="off" placeholder="Cole o token fine-grained"><p class="muted" style="margin:12px 0 0">Logado por 30 dias neste aparelho. Use só em aparelho pessoal; Sair apaga a sessão.</p><button class="primary">Conectar e abrir painel</button><button type="button" id="backLogin">Voltar</button></form><p id="connectionError" role="alert"></p><form id="setupForm" class="hide"><h3>Primeiro acesso: criar senha do ADM</h3><p class="muted">Ainda não há usuários cadastrados nestes dados. Crie agora a senha do usuário adm e guarde-a em local seguro.</p><label>Nova senha do ADM (mínimo 10 caracteres)</label><div class="password-field"><input id="setupPass" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass" aria-controls="setupPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><label>Confirmar senha</label><div class="password-field"><input id="setupPass2" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass2" aria-controls="setupPass2" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Criar senha e entrar</button><button type="button" id="backSetup">Voltar</button></form><p id="setupError" role="alert"></p></div></div><div id="shell" class="hide"><header><div class="brand"><img src="logo.svg" alt="Logo Recanto Santos Amaral" style="width:54px;height:54px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="brand">Recanto Santos Amaral</span></div><div class="actions"><span id="who"></span><div class="sync-control"><span id="syncIndicator" role="status" aria-live="polite">Aguardando sincronização</span><button id="refresh">Atualizar</button></div><button id="logout">Sair</button></div></header><div class="hero"><div class="hero-content"><span class="hero-eyebrow">🌿 GESTÃO DO RECANTO</span><h2>Seu recanto, tudo sob controle.</h2><p>Pedidos, estoque e resultados em um só lugar.</p><div class="hero-chips"><span>● Estoque em tempo real</span><span>● Financeiro organizado</span></div></div></div><div class="menu-bar"><button type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu">☰ Menu</button><span id="currentScreen">🏠 Início</span></div><div class="menu-backdrop" id="menuBackdrop"></div><aside class="side-menu" id="sideMenu" aria-label="Menu principal" aria-hidden="true"><div class="side-head"><strong>Recanto Santos Amaral</strong><button type="button" class="side-close" id="menuClose" aria-label="Fechar menu">✕ Fechar</button></div><div class="menu-group open" data-menu-group="inicio"><button type="button" class="menu-group-btn active" data-menu-tab="inicio" aria-expanded="true">🏠 Início<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="inicio" data-nav-target="inicio" data-nav-label="🏠 Início › 👀 Visão geral"><span class="menu-ico" aria-hidden="true">👀</span><span class="menu-txt">Visão geral</span></button><button type="button" data-nav-tab="inicio" data-nav-target="secAtencao" data-nav-label="🏠 Início › ⚠️ Produtos que precisam de atenção"><span class="menu-ico" aria-hidden="true">⚠️</span><span class="menu-txt">Produtos que precisam de atenção</span></button><button type="button" data-nav-tab="inicio" data-nav-target="popup:bills" data-nav-label="🏠 Início › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button></div></div><div class="menu-group" data-menu-group="pedidos"><button type="button" class="menu-group-btn" data-menu-tab="pedidos" aria-expanded="false">🧾 Pedidos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="pedidos" data-nav-target="pedidos" data-nav-label="🧾 Pedidos › 📋 Pedidos recebidos"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Pedidos recebidos</span></button><button type="button" data-nav-tab="fazerpedido" data-nav-target="fazerpedido" data-nav-label="🧾 Pedidos › 🛎️ Fazer pedido"><span class="menu-ico" aria-hidden="true">🛎️</span><span class="menu-txt">Fazer pedido</span></button></div></div><div class="menu-group" data-menu-group="entrada"><button type="button" class="menu-group-btn" data-menu-tab="entrada" aria-expanded="false">📥 Entrada<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="entrada" data-nav-target="secEntrada" data-nav-label="📥 Entrada › 📥 Entrada de estoque"><span class="menu-ico" aria-hidden="true">📥</span><span class="menu-txt">Entrada de estoque</span></button><button type="button" data-nav-tab="entrada" data-nav-target="secEntradaHistorico" data-nav-label="📥 Entrada › 🕘 Histórico de entradas"><span class="menu-ico" aria-hidden="true">🕘</span><span class="menu-txt">Histórico de entradas</span></button></div></div><div class="menu-group" data-menu-group="saida"><button type="button" class="menu-group-btn" data-menu-tab="saida" aria-expanded="false">🛒 Saída<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="saida" data-nav-target="secRegistrarVenda" data-nav-label="🛒 Saída › 🛍️ Registrar venda"><span class="menu-ico" aria-hidden="true">🛍️</span><span class="menu-txt">Registrar venda</span></button><button type="button" data-nav-tab="saida" data-nav-target="secVendasDia" data-nav-label="🛒 Saída › 📅 Vendas do dia (histórico)"><span class="menu-ico" aria-hidden="true">📅</span><span class="menu-txt">Vendas do dia (histórico)</span></button></div></div><div class="menu-group" data-menu-group="estoque"><button type="button" class="menu-group-btn" data-menu-tab="estoque" aria-expanded="false">📦 Estoque<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="estoque" data-nav-target="estoque" data-nav-label="📦 Estoque › 📦 Produtos em estoque"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos em estoque</span></button><button type="button" data-nav-tab="estoque" data-nav-target="stockCats" data-nav-label="📦 Estoque › 🔎 Categorias e busca"><span class="menu-ico" aria-hidden="true">🔎</span><span class="menu-txt">Categorias e busca</span></button></div></div><div class="menu-group" data-menu-group="invest"><button type="button" class="menu-group-btn" data-menu-tab="invest" aria-expanded="false">💰 Investimentos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="💰 Investimentos › 💸 Registrar despesa / investimento"><span class="menu-ico" aria-hidden="true">💸</span><span class="menu-txt">Registrar despesa / investimento</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesaHistorico" data-nav-label="💰 Investimentos › 📜 Histórico"><span class="menu-ico" aria-hidden="true">📜</span><span class="menu-txt">Histórico</span></button><button type="button" data-nav-tab="invest" data-nav-target="expenseSettings" data-nav-label="💰 Investimentos › 🏷️ Tipos de lançamento"><span class="menu-ico" aria-hidden="true">🏷️</span><span class="menu-txt">Tipos de lançamento</span></button></div></div><div class="menu-group" data-menu-group="financeiro"><button type="button" class="menu-group-btn" data-menu-tab="financeiro" aria-expanded="false">📊 Financeiro<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="financeiro" data-nav-target="secFinPeriodo" data-nav-label="📊 Financeiro › 📋 Resumo do período"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Resumo do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinCaixa" data-nav-label="📊 Financeiro › 💵 Caixa do período"><span class="menu-ico" aria-hidden="true">💵</span><span class="menu-txt">Caixa do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="popup:bills" data-nav-label="📊 Financeiro › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="📊 Financeiro › 💰 Despesas e investimentos"><span class="menu-ico" aria-hidden="true">💰</span><span class="menu-txt">Despesas e investimentos</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinInvest" data-nav-label="📊 Financeiro › 📈 Recuperação do investimento"><span class="menu-ico" aria-hidden="true">📈</span><span class="menu-txt">Recuperação do investimento</span></button></div></div><div class="menu-group" data-menu-group="config"><button type="button" class="menu-group-btn" data-menu-tab="config" aria-expanded="false">⚙️ Configurações<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="config" data-nav-target="popup:products" data-nav-label="⚙️ Configurações › 📦 Produtos"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos</span></button><button type="button" data-nav-tab="config" data-nav-target="feesPanel" data-nav-label="⚙️ Configurações › 💳 Taxas da maquininha (ADM)" data-nav-adm="feesPanel"><span class="menu-ico" aria-hidden="true">💳</span><span class="menu-txt">Taxas da maquininha (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="printerPanel" data-nav-label="⚙️ Configurações › 🖨️ Impressora (ADM)" data-nav-adm="printerPanel"><span class="menu-ico" aria-hidden="true">🖨️</span><span class="menu-txt">Impressora (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="usersPanel" data-nav-label="⚙️ Configurações › 👥 Usuários (ADM)" data-nav-adm="usersPanel"><span class="menu-ico" aria-hidden="true">👥</span><span class="menu-txt">Usuários (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="identityPanel" data-nav-label="⚙️ Configurações › 🏪 Identidade do estabelecimento (ADM)" data-nav-adm="identityPanel"><span class="menu-ico" aria-hidden="true">🏪</span><span class="menu-txt">Identidade do estabelecimento (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="secMinhaSenha" data-nav-label="⚙️ Configurações › 🔑 Trocar minha senha"><span class="menu-ico" aria-hidden="true">🔑</span><span class="menu-txt">Trocar minha senha</span></button><button type="button" data-nav-tab="config" data-nav-target="secBackup" data-nav-label="⚙️ Configurações › 💾 Backup"><span class="menu-ico" aria-hidden="true">💾</span><span class="menu-txt">Backup</span></button></div></div><div class="side-foot"><button type="button" id="menuRefresh"><span class="menu-ico" aria-hidden="true">🔄</span><span class="menu-txt">Atualizar</span></button><button type="button" id="menuLogout"><span class="menu-ico" aria-hidden="true">🚪</span><span class="menu-txt">Sair</span></button></div><div class="side-version">Recanto Santos Amaral · Versão 1.3.1</div></aside><main>
+</style></head><body><div id="erroBanner" class="hide" role="alert" style="position:fixed;left:10px;right:10px;top:10px;z-index:9999;background:#9b3020;color:#fff;border-radius:12px;padding:12px 14px;font:700 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)"></div><script>window.__mostrarErro=function(e){try{var b=document.getElementById("erroBanner");if(!b)return;var m=String((e&&e.message)||e||"erro desconhecido").replace(/[A-Za-z0-9_\-]{30,}/g,"…").slice(0,180);b.textContent="⚠️ Erro no painel: "+m+" — tire um print desta mensagem. Toque para fechar.";b.classList.remove("hide");b.onclick=function(){b.classList.add("hide")}}catch(_){}};window.addEventListener("error",function(ev){window.__mostrarErro(ev.error||ev.message)});window.addEventListener("unhandledrejection",function(ev){window.__mostrarErro(ev.reason)});</script><div id="loginScreen" class="login"><div class="panel"><img src="logo.svg" alt="Logo Recanto Santos Amaral"><h1 id="loginTitle">Recanto Santos Amaral</h1><form id="loginForm"><label>Usuário</label><input id="loginUser" value="adm" maxlength="35" required autocomplete="username" list="loginSuggestions"><datalist id="loginSuggestions"><option value="adm"></option></datalist><label>Senha</label><div class="password-field"><input id="loginPass" type="password" required autocomplete="current-password"><button type="button" class="password-eye" data-password-eye="loginPass" aria-controls="loginPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Entrar</button><button type="button" id="changeConnection" class="hide">Usar outra conexão GitHub</button></form><p class="muted">Esqueceu a senha? O ADM pode redefinir em Configurações.</p><p id="loginError" role="alert"></p></div></div><div id="connectionScreen" class="login hide"><div class="panel"><h2>Conectar dados do GitHub</h2><p class="muted">Agora informe o acesso ao repositório privado para concluir a autenticação e sincronizar.</p><form id="connectionForm"><label>GitHub: proprietário</label><input id="repoOwner" required placeholder="Seu usuário GitHub"><label>Repositório privado de dados</label><input id="repoName" required value="recantosantosamaral-dados"><label>Token fine-grained (Contents: Read and write)</label><input id="repoToken" type="password" required autocomplete="off" placeholder="Cole o token fine-grained"><p class="muted" style="margin:12px 0 0">Logado por 30 dias neste aparelho. Use só em aparelho pessoal; Sair apaga a sessão.</p><button class="primary">Conectar e abrir painel</button><button type="button" id="backLogin">Voltar</button></form><p id="connectionError" role="alert"></p><form id="setupForm" class="hide"><h3>Primeiro acesso: criar senha do ADM</h3><p class="muted">Ainda não há usuários cadastrados nestes dados. Crie agora a senha do usuário adm e guarde-a em local seguro.</p><label>Nova senha do ADM (mínimo 10 caracteres)</label><div class="password-field"><input id="setupPass" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass" aria-controls="setupPass" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><label>Confirmar senha</label><div class="password-field"><input id="setupPass2" type="password" minlength="10" maxlength="128" required autocomplete="new-password"><button type="button" class="password-eye" data-password-eye="setupPass2" aria-controls="setupPass2" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5c1.7 0 3.2.5 4.6 1.3M21.5 12S18 18.5 12 18.5c-1.7 0-3.2-.5-4.6-1.3"/><path d="M4 4l16 16"/></svg></button></div><button class="primary">Criar senha e entrar</button><button type="button" id="backSetup">Voltar</button></form><p id="setupError" role="alert"></p></div></div><div id="shell" class="hide"><header><div class="brand"><img src="logo.svg" alt="Logo Recanto Santos Amaral" style="width:54px;height:54px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="brand">Recanto Santos Amaral</span></div><div class="actions"><span id="who"></span><div class="sync-control"><span id="syncIndicator" role="status" aria-live="polite">Aguardando sincronização</span><button id="refresh">Atualizar</button></div><button id="logout">Sair</button></div></header><div class="hero"><div class="hero-content"><span class="hero-eyebrow">🌿 GESTÃO DO RECANTO</span><h2>Seu recanto, tudo sob controle.</h2><p>Pedidos, estoque e resultados em um só lugar.</p><div class="hero-chips"><span>● Estoque em tempo real</span><span>● Financeiro organizado</span></div></div></div><div class="menu-bar"><button type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu">☰ Menu</button><span id="currentScreen">🏠 Início</span></div><div class="menu-backdrop" id="menuBackdrop"></div><aside class="side-menu" id="sideMenu" aria-label="Menu principal" aria-hidden="true"><div class="side-head"><strong>Recanto Santos Amaral</strong><button type="button" class="side-close" id="menuClose" aria-label="Fechar menu">✕ Fechar</button></div><div class="menu-group open" data-menu-group="inicio"><button type="button" class="menu-group-btn active" data-menu-tab="inicio" aria-expanded="true">🏠 Início<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="inicio" data-nav-target="inicio" data-nav-label="🏠 Início › 👀 Visão geral"><span class="menu-ico" aria-hidden="true">👀</span><span class="menu-txt">Visão geral</span></button><button type="button" data-nav-tab="inicio" data-nav-target="secAtencao" data-nav-label="🏠 Início › ⚠️ Produtos que precisam de atenção"><span class="menu-ico" aria-hidden="true">⚠️</span><span class="menu-txt">Produtos que precisam de atenção</span></button><button type="button" data-nav-tab="inicio" data-nav-target="popup:bills" data-nav-label="🏠 Início › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button></div></div><div class="menu-group" data-menu-group="pedidos"><button type="button" class="menu-group-btn" data-menu-tab="pedidos" aria-expanded="false">🧾 Pedidos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="pedidos" data-nav-target="pedidos" data-nav-label="🧾 Pedidos › 📋 Pedidos recebidos"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Pedidos recebidos</span></button><button type="button" data-nav-tab="fazerpedido" data-nav-target="fazerpedido" data-nav-label="🧾 Pedidos › 🛎️ Fazer pedido"><span class="menu-ico" aria-hidden="true">🛎️</span><span class="menu-txt">Fazer pedido</span></button></div></div><div class="menu-group" data-menu-group="entrada"><button type="button" class="menu-group-btn" data-menu-tab="entrada" aria-expanded="false">📥 Entrada<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="entrada" data-nav-target="secEntrada" data-nav-label="📥 Entrada › 📥 Entrada de estoque"><span class="menu-ico" aria-hidden="true">📥</span><span class="menu-txt">Entrada de estoque</span></button><button type="button" data-nav-tab="entrada" data-nav-target="secEntradaHistorico" data-nav-label="📥 Entrada › 🕘 Histórico de entradas"><span class="menu-ico" aria-hidden="true">🕘</span><span class="menu-txt">Histórico de entradas</span></button></div></div><div class="menu-group" data-menu-group="saida"><button type="button" class="menu-group-btn" data-menu-tab="saida" aria-expanded="false">🛒 Saída<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="saida" data-nav-target="secRegistrarVenda" data-nav-label="🛒 Saída › 🛍️ Registrar venda"><span class="menu-ico" aria-hidden="true">🛍️</span><span class="menu-txt">Registrar venda</span></button><button type="button" data-nav-tab="saida" data-nav-target="secVendasDia" data-nav-label="🛒 Saída › 📅 Vendas do dia (histórico)"><span class="menu-ico" aria-hidden="true">📅</span><span class="menu-txt">Vendas do dia (histórico)</span></button></div></div><div class="menu-group" data-menu-group="estoque"><button type="button" class="menu-group-btn" data-menu-tab="estoque" aria-expanded="false">📦 Estoque<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="estoque" data-nav-target="estoque" data-nav-label="📦 Estoque › 📦 Produtos em estoque"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos em estoque</span></button><button type="button" data-nav-tab="estoque" data-nav-target="stockCats" data-nav-label="📦 Estoque › 🔎 Categorias e busca"><span class="menu-ico" aria-hidden="true">🔎</span><span class="menu-txt">Categorias e busca</span></button></div></div><div class="menu-group" data-menu-group="invest"><button type="button" class="menu-group-btn" data-menu-tab="invest" aria-expanded="false">💰 Investimentos<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="💰 Investimentos › 💸 Registrar despesa / investimento"><span class="menu-ico" aria-hidden="true">💸</span><span class="menu-txt">Registrar despesa / investimento</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesaHistorico" data-nav-label="💰 Investimentos › 📜 Histórico"><span class="menu-ico" aria-hidden="true">📜</span><span class="menu-txt">Histórico</span></button><button type="button" data-nav-tab="invest" data-nav-target="expenseSettings" data-nav-label="💰 Investimentos › 🏷️ Tipos de lançamento"><span class="menu-ico" aria-hidden="true">🏷️</span><span class="menu-txt">Tipos de lançamento</span></button></div></div><div class="menu-group" data-menu-group="financeiro"><button type="button" class="menu-group-btn" data-menu-tab="financeiro" aria-expanded="false">📊 Financeiro<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="financeiro" data-nav-target="secFinPeriodo" data-nav-label="📊 Financeiro › 📋 Resumo do período"><span class="menu-ico" aria-hidden="true">📋</span><span class="menu-txt">Resumo do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinCaixa" data-nav-label="📊 Financeiro › 💵 Caixa do período"><span class="menu-ico" aria-hidden="true">💵</span><span class="menu-txt">Caixa do período</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="popup:bills" data-nav-label="📊 Financeiro › 🧾 Contas a pagar"><span class="menu-ico" aria-hidden="true">🧾</span><span class="menu-txt">Contas a pagar</span></button><button type="button" data-nav-tab="invest" data-nav-target="secDespesa" data-nav-label="📊 Financeiro › 💰 Despesas e investimentos"><span class="menu-ico" aria-hidden="true">💰</span><span class="menu-txt">Despesas e investimentos</span></button><button type="button" data-nav-tab="financeiro" data-nav-target="secFinInvest" data-nav-label="📊 Financeiro › 📈 Recuperação do investimento"><span class="menu-ico" aria-hidden="true">📈</span><span class="menu-txt">Recuperação do investimento</span></button></div></div><div class="menu-group" data-menu-group="config"><button type="button" class="menu-group-btn" data-menu-tab="config" aria-expanded="false">⚙️ Configurações<span class="chev" aria-hidden="true">▸</span></button><div class="menu-sub"><button type="button" data-nav-tab="config" data-nav-target="popup:products" data-nav-label="⚙️ Configurações › 📦 Produtos"><span class="menu-ico" aria-hidden="true">📦</span><span class="menu-txt">Produtos</span></button><button type="button" data-nav-tab="config" data-nav-target="feesPanel" data-nav-label="⚙️ Configurações › 💳 Taxas da maquininha (ADM)" data-nav-adm="feesPanel"><span class="menu-ico" aria-hidden="true">💳</span><span class="menu-txt">Taxas da maquininha (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="printerPanel" data-nav-label="⚙️ Configurações › 🖨️ Impressora (ADM)" data-nav-adm="printerPanel"><span class="menu-ico" aria-hidden="true">🖨️</span><span class="menu-txt">Impressora (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="usersPanel" data-nav-label="⚙️ Configurações › 👥 Usuários (ADM)" data-nav-adm="usersPanel"><span class="menu-ico" aria-hidden="true">👥</span><span class="menu-txt">Usuários (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="identityPanel" data-nav-label="⚙️ Configurações › 🏪 Identidade do estabelecimento (ADM)" data-nav-adm="identityPanel"><span class="menu-ico" aria-hidden="true">🏪</span><span class="menu-txt">Identidade do estabelecimento (ADM)</span></button><button type="button" data-nav-tab="config" data-nav-target="secMinhaSenha" data-nav-label="⚙️ Configurações › 🔑 Trocar minha senha"><span class="menu-ico" aria-hidden="true">🔑</span><span class="menu-txt">Trocar minha senha</span></button><button type="button" data-nav-tab="config" data-nav-target="secBackup" data-nav-label="⚙️ Configurações › 💾 Backup"><span class="menu-ico" aria-hidden="true">💾</span><span class="menu-txt">Backup</span></button></div></div><div class="side-foot"><button type="button" id="menuRefresh"><span class="menu-ico" aria-hidden="true">🔄</span><span class="menu-txt">Atualizar</span></button><button type="button" id="menuLogout"><span class="menu-ico" aria-hidden="true">🚪</span><span class="menu-txt">Sair</span></button></div><div class="side-version">Recanto Santos Amaral · Versão 1.3.2</div></aside><main>
 <section id="inicio"><div class="home-intro"><div><span class="home-kicker">PAINEL OPERACIONAL</span><h1>Bem-vindo ao Recanto Santos Amaral 🌿</h1><p class="muted">Valores e lucros ficam no Financeiro.</p></div><button type="button" class="opening-badge" id="homeOrdersBadge" data-go="pedidos">🧾 Nenhum pedido novo</button></div><h2>O que vamos fazer?</h2><div class="quick-grid"><button type="button" class="quick-link" data-go="pedidos"><span class="quick-icon">🧾</span><strong>Pedidos</strong><small>Ver pedidos recebidos e finalizar</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="entrada"><span class="quick-icon">📥</span><strong>Entrada de estoque</strong><small>Registrar mercadorias e reposições</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="saida"><span class="quick-icon">🛒</span><strong>Registrar venda</strong><small>Lançar produtos vendidos no dia</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="invest"><span class="quick-icon">💰</span><strong>Investimentos</strong><small>Registrar gastos e preparativos</small><span class="quick-arrow">Acessar →</span></button><button type="button" class="quick-link" data-go="estoque"><span class="quick-icon">📦</span><strong>Consultar estoque</strong><small>Conferir saldos e produtos</small><span class="quick-arrow">Acessar →</span></button></div><div class="panel home-alerts" id="secAtencao"><div class="toolbar"><h2>Produtos que precisam de atenção</h2><button type="button" id="homeStockBtn">Ver estoque</button></div><div id="alerts"></div></div><div class="panel"><div class="toolbar"><h2>🧾 Contas a pagar</h2><button type="button" id="homeBillsBtn">Ver contas</button></div><div id="homeBills"></div></div></section>
 <section id="pedidos" class="hide"><div class="toolbar"><div><h1>Pedidos</h1><p class="muted">Toque num pedido para abrir o detalhe.</p></div><button type="button" class="primary" onclick="showTab('fazerpedido')">🛎️ Fazer pedido</button></div>
 <div class="order-chips" role="group" aria-label="Filtrar pedidos por status">
@@ -573,6 +585,36 @@ function orderItemNeed(it){return it.dose?it.qty*it.doseMl/it.bottleMl:it.qty}
 function orderItemFeitoNaHora(d,it){if(it.feitoNaHora)return true;let p=(d.products||[]).find(x=>x.id===it.product);return !!(p&&p.feitoNaHora)}
 function orderReserved(d,exceptId){let m={};(d.orders||[]).filter(o=>['novo','preparando','pronto'].includes(o.status)&&o.id!==exceptId).forEach(o=>(o.items||[]).forEach(it=>{if(it.avulso||!it.product||orderItemFeitoNaHora(d,it))return;m[it.product]=(m[it.product]||0)+orderItemNeed(it)}));return m}
 function orderWhere(o){return o.type==='mesa'?'Mesa/comanda '+o.mesa:o.type==='delivery'?'Delivery — '+o.nome:'Balcão — '+o.nome}
+/* Identidade estável do item dentro do pedido (editar/excluir item).
+   Pedido novo/complemento grava itemId único por item. Pedido antigo,
+   sem itemId, usa fallback legado índice+assinatura (produto, nome,
+   preço, complemento, observação, dose/avulso — sem a quantidade, que é
+   justamente o que a edição muda). Na busca, índice+assinatura confere
+   primeiro; se outro aparelho removeu item anterior e o índice andou,
+   a assinatura sozinha acha o item quando ela é única no pedido. */
+function orderItemSig(it){return JSON.stringify([it.product||'',it.name||'',it.price,
+ it.additionId||'',it.note||'',it.dose?1:0,it.avulso?1:0])}
+function orderItemKey(it,index){return it.itemId||('legado:'+index+':'+orderItemSig(it))}
+function orderFindItemIndex(o,key){
+ let items=o.items||[];
+ let byId=items.findIndex(it=>it.itemId&&it.itemId===key);
+ if(byId>=0)return byId;
+ if(typeof key!=='string'||!key.startsWith('legado:'))return -1;
+ let rest=key.slice(7),sep=rest.indexOf(':');
+ if(sep<0)return -1;
+ let idx=Number(rest.slice(0,sep)),sig=rest.slice(sep+1);
+ if(Number.isInteger(idx)&&items[idx]&&!items[idx].itemId&&orderItemSig(items[idx])===sig)return idx;
+ let matches=items.map((it,i)=>i).filter(i=>!items[i].itemId&&orderItemSig(items[i])===sig);
+ return matches.length===1?matches[0]:-1;
+}
+/* Quem corrige item de pedido aberto: ADM em qualquer aberto
+   (novo/preparando/pronto). Garçom só em pedido ainda NOVO — corrigir o
+   próprio lançamento errado antes de entrar em preparo; depois disso,
+   excluir item de comanda é furo de caixa clássico e passa pelo ADM. */
+function orderCanEditItems(actor,o){
+ if(!o||!['novo','preparando','pronto'].includes(o.status))return false;
+ return actor==='adm'||o.status==='novo';
+}
 /* Tombstones de pedidos excluídos: o merge/reaplicação de outro aparelho
    com cópia antiga (ou fila pendente) nunca ressuscita pedido excluído,
    e o número excluído nunca é reaproveitado. */
@@ -647,8 +689,10 @@ function orderApply(d,action,v,now,by){
   if(v.type==='delivery'&&(!telefone||!endereco))throw Error('Delivery precisa de telefone e endereço.');
   let {items}=orderValidateItems(d,v.items,txt);
   let number=orderNextNumber(d);d.orderSeq=number;
+  let oid=v.clientId||crypto.randomUUID();
+  items.forEach((it,i)=>{it.itemId=oid+':item:'+i});
   let total=Math.round(items.reduce((s,it)=>s+it.qty*it.price,0)*100)/100;
-  d.orders.push({id:v.clientId||crypto.randomUUID(),number,type:v.type,mesa,nome,telefone,endereco,note:txt(v.note,300),items,total,status:'novo',createdBy:by,at:now,updatedAt:now,history:[{status:'novo',at:now,by}]});
+  d.orders.push({id:oid,number,type:v.type,mesa,nome,telefone,endereco,note:txt(v.note,300),items,total,status:'novo',createdBy:by,at:now,updatedAt:now,history:[{status:'novo',at:now,by}]});
   return true;
  }
  if(action==='orderDelete'){
@@ -704,7 +748,8 @@ function orderApply(d,action,v,now,by){
     +' e não aceita itens novos. Abra um pedido novo para esta mesa/cliente.');
   let {items}=orderValidateItems(d,v.items,txt); /* sem estoque também entra */
   let statusAntes=o.status;
-  items.forEach(it=>{it.additionId=clientId;it.addedAt=now;it.addedBy=by});
+  items.forEach((it,i)=>{it.additionId=clientId;it.addedAt=now;it.addedBy=by;
+   it.itemId=clientId+':item:'+i});
   o.items=[...(o.items||[]),...items];
   let note=txt(v.note,300);
   o.additions=[...additions,{id:clientId,at:now,by,note,items:items.length,
@@ -718,6 +763,63 @@ function orderApply(d,action,v,now,by){
    o.status='preparando';
    o.history=[...(o.history||[]),{status:'preparando',at:now,by,note:'complemento adicionado'}];
   }
+  o.updatedAt=now;
+  return true;
+ }
+ if(action==='orderItemEdit'){
+  /* Corrigir item lançado errado em pedido ABERTO: excluir o item ou
+     ajustar a quantidade. Cada edição tem clientId próprio e fica
+     registrada em o.itemEdits: reaplicar a fila não exclui duas vezes
+     nem ajusta dobrado, e dois aparelhos editando itens diferentes
+     somam. ADM corrige em qualquer aberto; garçom só em pedido ainda
+     Novo (antes do preparo). Finalizado/cancelado não edita item:
+     finalizado já lançou venda — o caminho é excluir o pedido com
+     estorno; edição velha sobre pedido excluído cai no tombstone acima
+     (retorna false, não ressuscita). */
+  let clientId=txt(v.clientId,100);
+  if(!clientId)throw Error('Edição de item sem identificação. Atualize o painel e tente de novo.');
+  let edits=Array.isArray(o.itemEdits)?o.itemEdits:[];
+  if(edits.some(e=>e&&e.id===clientId))return false; /* já aplicada */
+  if(o.status==='finalizado')
+   throw Error('Pedido #'+o.number+' já foi finalizado e não edita item (a venda já foi lançada). Para corrigir, o ADM exclui o pedido no detalhe: a venda sai do financeiro e o estoque volta.');
+  if(o.status==='cancelado')
+   throw Error('Pedido #'+o.number+' está cancelado e não edita item. Abra um pedido novo para esta mesa/cliente.');
+  if(!orderCanEditItems(actor,o))
+   throw Error('Pedido #'+o.number+' já entrou em preparo: só o ADM corrige item agora. Peça para o ADM ajustar na Gestão.');
+  let itemKey=txt(v.itemKey,600);
+  if(!itemKey)throw Error('Item inválido para editar. Atualize e tente de novo.');
+  let idx=orderFindItemIndex(o,itemKey);
+  if(idx<0){
+   /* outro aparelho já excluiu este mesmo item: não exclui de novo */
+   if(edits.some(e=>e&&e.itemKey===itemKey&&e.op==='remove'))return false;
+   throw Error('Este item não está mais no pedido #'+o.number+' (talvez corrigido em outro aparelho). Atualize e confira o detalhe.');
+  }
+  let it=o.items[idx],fromQty=Number(it.qty)||0;
+  let op=v.op==='remove'?'remove':'qty',toQty=op==='remove'?0:Number(v.qty);
+  if(op==='qty'&&toQty===0)op='remove'; /* zerar quantidade = excluir */
+  if(op==='qty'){
+   if(!Number.isFinite(toQty)||toQty<=0||toQty>999||(it.dose&&!Number.isInteger(toQty)))
+    throw Error('Quantidade inválida para '+it.name+(it.dose?' (dose é número inteiro)':'')+'.');
+   toQty=Math.round(toQty*1000)/1000;
+   if(toQty===fromQty)return false; /* nada muda */
+  }
+  if(op==='remove'&&(o.items||[]).length<=1)
+   throw Error('Este é o último item do pedido #'+o.number+'. Para desfazer o pedido inteiro, cancele ou exclua o pedido no detalhe.');
+  if(op==='remove')o.items.splice(idx,1);
+  else{it.qty=toQty;if(!it.itemId)it.itemId='item-'+clientId}
+  o.total=Math.round(o.items.reduce((s,x)=>s+x.qty*x.price,0)*100)/100;
+  /* complemento editado: contagem/total do agrupamento acompanham;
+     o registro da adição fica (idempotência do complemento e cupom) */
+  (o.additions||[]).forEach(a=>{
+   if(!a||!a.id)return;
+   let doGrupo=o.items.filter(x=>x.additionId===a.id);
+   a.items=doGrupo.length;
+   a.total=Math.round(doGrupo.reduce((s,x)=>s+x.qty*x.price,0)*100)/100;});
+  o.itemEdits=[...edits,{id:clientId,itemKey,op,at:now,by:actor,
+   name:it.name,fromQty,toQty}];
+  o.history=[...(o.history||[]),{status:o.status,at:now,by:actor,
+   note:op==='remove'?'item excluído: '+orderNum(fromQty)+' × '+it.name
+    :'quantidade de '+it.name+': '+orderNum(fromQty)+' → '+orderNum(toQty)}];
   o.updatedAt=now;
   return true;
  }
@@ -986,7 +1088,7 @@ else if(action==='billTemplateAdd'||action==='billTemplateEdit'||action==='billA
   }
  }
 }
-else if(action==='orderAdd'||action==='orderAppend'||action==='orderStatus'||action==='orderCancel'||action==='orderFinalize'||action==='orderDelete'){return orderApply(d,action,v,now,who)}
+else if(action==='orderAdd'||action==='orderAppend'||action==='orderItemEdit'||action==='orderStatus'||action==='orderCancel'||action==='orderFinalize'||action==='orderDelete'){return orderApply(d,action,v,now,who)}
 else if(action==='menuImport'){if(who!=='adm')throw Error('Somente ADM importa o cardápio.');menuImportApply(d,CARDAPIO_RECANTO)}else if(action==='drinkPhotos'){if(who!=='adm')throw Error('Somente ADM aplica as fotos das bebidas.');if(!drinkPhotosApply(d))return false}else if(action==='deleteSale'){let alvo=d.sales.find(x=>x.id===v.id);if(alvo&&alvo.orderId)throw Error('Esta venda veio de um pedido finalizado e não pode ser excluída aqui. Para estornar, o ADM exclui o pedido no detalhe dele em Pedidos recebidos: a venda sai do financeiro e o estoque volta.');let before=d.sales.length;d.sales=d.sales.filter(x=>x.id!==v.id);if(d.sales.length===before)return false}else if(action==='deleteExpense'){let before=d.expenses.length;d.expenses=d.expenses.filter(x=>x.id!==v.id);if(d.expenses.length===before)return false}else throw Error('Ação inválida.');return true}
 /* dados-acao:fim */
 async function githubCall(name,...args){if(name==='login'){owner=$('repoOwner').value.trim();repo=$('repoName').value.trim();let typedToken=$('repoToken').value.trim(),saved=loadRememberedConnection(),user=String(args[0]||'').trim().toLowerCase(),pass=String(args[1]||'');if(!/^[\w-]+$/.test(owner)||!/^[\w.-]+$/.test(repo))throw Error('Preencha os dados do GitHub.');if(typedToken)repoToken=typedToken;else if(saved){let unlocked=await unlockRememberedConnection(pass,user);if(!unlocked||unlocked.owner!==owner||unlocked.repo!==repo)throw Error('Não foi possível destravar a conexão salva neste aparelho. Confira a senha e tente de novo, ou informe o token para conectar manualmente.');repoToken=unlocked.token}else repoToken='';if(!repoToken)throw Error('Preencha os dados do GitHub.');let d=await readRemote();if(!authUsers(d).length)throw Error('PRIMEIRO_ACESSO');populateLoginUsers(d.auth);let auth=d.auth[user];if(!auth||!await verifyAuth(pass,auth))throw Error('Usuário ou senha incorretos.');if(legacyUserMigrated||!auth.kdfHash){try{if(!auth.kdfHash)Object.assign(auth,await strongFields(pass));d.revision=(d.revision||0)+1;await writeRemote(d)}catch{}}return {token:'session',user}}
@@ -1169,8 +1271,8 @@ function financial(){let period=$('period').value,date=$('periodDate').value||is
    só ação+payload de lançamento — sem token/senha), tenta de novo sozinho
    (online + backoff) e ao reabrir logado. Senha/usuário seguem síncronos. */
 let serverDb=null,pendingQueue=[],queueLoaded=false,queueRetryTimer=null,queueRetryDelay=3000;
-const PERSIST_ACTIONS=new Set(['billTemplateAdd','billTemplateEdit','billAdd','billEdit','billDelete','billPay','billUnpay','sale','entry','expense','deleteSale','deleteExpense','entryEdit','entryDelete','expenseEdit','product','productEdit','productDelete','stockAdjust','expenseTypeAdd','expenseTypeEdit','expenseTypeDelete','orderAdd','orderAppend','orderStatus','orderCancel','orderFinalize','orderDelete','menuImport','drinkPhotos']);
-const ACTION_LABELS={billTemplateAdd:'nova conta fixa',billTemplateEdit:'edição de conta fixa',billAdd:'nova conta',billEdit:'edição de conta',billDelete:'exclusão de conta',billPay:'pagamento de conta',billUnpay:'desfazer pagamento',sale:'venda',entry:'entrada',expense:'despesa',deleteSale:'exclusão de venda',deleteExpense:'exclusão de despesa',entryEdit:'edição de entrada',entryDelete:'exclusão de entrada',expenseEdit:'edição de despesa',product:'cadastro de produto',productEdit:'edição de produto',productDelete:'exclusão de produto',stockAdjust:'ajuste de estoque',expenseTypeAdd:'novo tipo de despesa',expenseTypeEdit:'edição de tipo de despesa',expenseTypeDelete:'exclusão de tipo de despesa',orderAdd:'novo pedido',orderAppend:'complemento do pedido',orderStatus:'status do pedido',orderCancel:'cancelamento de pedido',orderFinalize:'finalização de pedido',orderDelete:'exclusão de pedido',menuImport:'importação do cardápio',drinkPhotos:'fotos das bebidas',identity:'identidade',cardFees:'taxas do cartão'};
+const PERSIST_ACTIONS=new Set(['billTemplateAdd','billTemplateEdit','billAdd','billEdit','billDelete','billPay','billUnpay','sale','entry','expense','deleteSale','deleteExpense','entryEdit','entryDelete','expenseEdit','product','productEdit','productDelete','stockAdjust','expenseTypeAdd','expenseTypeEdit','expenseTypeDelete','orderAdd','orderAppend','orderItemEdit','orderStatus','orderCancel','orderFinalize','orderDelete','menuImport','drinkPhotos']);
+const ACTION_LABELS={billTemplateAdd:'nova conta fixa',billTemplateEdit:'edição de conta fixa',billAdd:'nova conta',billEdit:'edição de conta',billDelete:'exclusão de conta',billPay:'pagamento de conta',billUnpay:'desfazer pagamento',sale:'venda',entry:'entrada',expense:'despesa',deleteSale:'exclusão de venda',deleteExpense:'exclusão de despesa',entryEdit:'edição de entrada',entryDelete:'exclusão de entrada',expenseEdit:'edição de despesa',product:'cadastro de produto',productEdit:'edição de produto',productDelete:'exclusão de produto',stockAdjust:'ajuste de estoque',expenseTypeAdd:'novo tipo de despesa',expenseTypeEdit:'edição de tipo de despesa',expenseTypeDelete:'exclusão de tipo de despesa',orderAdd:'novo pedido',orderAppend:'complemento do pedido',orderItemEdit:'correção de item do pedido',orderStatus:'status do pedido',orderCancel:'cancelamento de pedido',orderFinalize:'finalização de pedido',orderDelete:'exclusão de pedido',menuImport:'importação do cardápio',drinkPhotos:'fotos das bebidas',identity:'identidade',cardFees:'taxas do cartão'};
 function pendingKey(){return 'recanto_pending_v1:'+owner+'/'+repo}
 function persistQueue(){try{let items=pendingQueue.filter(x=>PERSIST_ACTIONS.has(x.action));if(items.length)localStorage.setItem(pendingKey(),JSON.stringify(items));else localStorage.removeItem(pendingKey())}catch{}}
 function loadPendingQueue(){if(queueLoaded||!owner||!repo)return;queueLoaded=true;try{let items=JSON.parse(localStorage.getItem(pendingKey())||'[]');if(Array.isArray(items))pendingQueue=items.filter(x=>x&&PERSIST_ACTIONS.has(x.action)&&x.payload&&typeof x.payload==='object'&&typeof x.at==='string')}catch{pendingQueue=[]}}
@@ -1206,7 +1308,7 @@ async function flushQueue(){
  if(pendingQueue.length&&!queueRetryTimer)flushQueue();
 }
 function mutate(action,payload){
- if(who&&who!=='adm'&&action!=='orderAdd'&&action!=='orderAppend'){status('Usuário comum só lança pedidos.');alert('Usuário comum só lança pedidos e adiciona itens em comanda aberta. Gestão, estoque e financeiro são só do ADM.');return null}
+ if(who&&who!=='adm'&&action!=='orderAdd'&&action!=='orderAppend'&&action!=='orderItemEdit'){status('Usuário comum só lança pedidos.');alert('Usuário comum só lança pedidos, adiciona itens em comanda aberta e corrige item de pedido ainda Novo. Gestão, estoque e financeiro são só do ADM.');return null}
  loadPendingQueue();
  payload={...(payload||{})};if(!payload.clientId)payload.clientId=crypto.randomUUID();
  let at=new Date().toISOString(),trial=structuredClone(db);
@@ -1483,10 +1585,59 @@ function renderFpFloat(){
   btn.disabled=false;
  }
 }
+/* corrigir item lançado errado: − quantidade ＋ e 🗑️ excluir item.
+   ADM em qualquer pedido aberto; garçom só em pedido ainda Novo
+   (orderCanEditItems, no núcleo). Usado no detalhe da Gestão e nos
+   pedidos recentes do garçom. */
+let fpEditOrderId='';
+function orderItemEditAllowed(o){
+ return typeof orderCanEditItems==='function'&&orderCanEditItems(who,o)}
+function sendOrderItemEdit(o,it,index,op,qty){
+ let r=mutate('orderItemEdit',{id:o.id,clientId:fpUid(),by:who,
+  itemKey:orderItemKey(it,index),op,...(op==='qty'?{qty}:{})});
+ if(r&&typeof status==='function')
+  status(op==='remove'?'Item excluído do pedido #'+o.number+'.'
+   :'Quantidade de '+it.name+' ajustada no pedido #'+o.number+'.');
+ return r;
+}
+function confirmRemoveOrderItem(o,it,index){
+ if((o.items||[]).length<=1){
+  alert('Este é o último item do pedido #'+o.number+'. Para desfazer o pedido inteiro, cancele ou exclua o pedido no detalhe.');return}
+ if(!confirm('Excluir '+num(it.qty)+' × '+it.name+' ('+brl(it.qty*it.price)+') do pedido #'+o.number+'?\n\nO total recalcula na hora.'))return;
+ sendOrderItemEdit(o,it,index,'remove');
+}
+function makeOrderItemEditControls(o,it,index){
+ let wrap=document.createElement('span');wrap.className='order-item-edit';
+ let step=it.dose||Number.isInteger(it.qty)?1:0.1;
+ let minus=document.createElement('button');minus.type='button';minus.textContent='−';
+ minus.setAttribute('aria-label','Diminuir quantidade de '+it.name);
+ minus.onclick=()=>{
+  let nova=Math.round((it.qty-step)*1000)/1000;
+  if(nova<=0)confirmRemoveOrderItem(o,it,index);
+  else sendOrderItemEdit(o,it,index,'qty',nova)};
+ let input=document.createElement('input');input.type='number';input.min='0';
+ input.step=String(step);input.value=it.qty;input.className='order-item-qty';
+ input.setAttribute('aria-label','Quantidade de '+it.name+' no pedido '+o.number);
+ input.onchange=()=>{
+  let nova=Number(String(input.value).replace(',','.'));
+  if(!Number.isFinite(nova)||nova<0){alert('Quantidade inválida para '+it.name+'.');input.value=it.qty;return}
+  if(nova===0){confirmRemoveOrderItem(o,it,index);input.value=it.qty;return}
+  if(!sendOrderItemEdit(o,it,index,'qty',nova))input.value=it.qty};
+ let plus=document.createElement('button');plus.type='button';plus.textContent='＋';
+ plus.setAttribute('aria-label','Aumentar quantidade de '+it.name);
+ plus.onclick=()=>sendOrderItemEdit(o,it,index,'qty',Math.round((it.qty+step)*1000)/1000);
+ let del=document.createElement('button');del.type='button';del.className='order-item-delete';
+ del.textContent='🗑️';
+ del.setAttribute('aria-label','Excluir '+it.name+' do pedido '+o.number);
+ del.onclick=()=>confirmRemoveOrderItem(o,it,index);
+ wrap.append(minus,input,plus,del);
+ return wrap;
+}
 function renderFpRecent(){let box=$('fpRecentOrders');if(!box)return;box.replaceChildren();
  let list=(db.orders||[]).filter(o=>!orderIsDeleted(db,o.id)).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,10);
  if(!list.length){let e=document.createElement('p');e.className='muted';e.textContent='Nenhum pedido lançado ainda.';box.append(e);return}
- for(let o of list){let rowEl=document.createElement('div');rowEl.className='fp-recent-row';
+ for(let o of list){let card=document.createElement('div');card.className='fp-recent-card';
+  let rowEl=document.createElement('div');rowEl.className='fp-recent-row';
   let t=document.createElement('strong');t.textContent='#'+o.number+' — '+orderWhere(o);
   let bd=document.createElement('span');bd.className='fp-badge '+o.status;bd.textContent=ORDER_LABELS[o.status]||o.status;
   let vl=document.createElement('span');vl.textContent=brl(o.total);
@@ -1497,7 +1648,39 @@ function renderFpRecent(){let box=$('fpRecentOrders');if(!box)return;box.replace
    add.setAttribute('aria-label','Adicionar itens ao pedido '+o.number+', '+orderWhere(o));
    add.onclick=()=>startOrderAppend(o.id,'recentes');
    rowEl.append(add)}
-  rowEl.append(makePrintButtons(o));box.append(rowEl)}}
+  /* corrigir item lançado errado: garçom só em pedido ainda Novo */
+  if(orderItemEditAllowed(o)||fpEditOrderId===o.id){
+   let edit=document.createElement('button');edit.type='button';edit.className='fp-edit-items-btn';
+   edit.textContent=fpEditOrderId===o.id?'✕ Fechar correção':'✏️ Corrigir itens';
+   edit.setAttribute('aria-label','Corrigir itens do pedido '+o.number+', '+orderWhere(o));
+   edit.onclick=()=>{fpEditOrderId=fpEditOrderId===o.id?'':o.id;renderFpRecent()};
+   rowEl.append(edit)}
+  rowEl.append(makePrintButtons(o));card.append(rowEl);
+  if(fpEditOrderId===o.id){
+   let panel=document.createElement('div');panel.className='fp-edit-items';
+   if(!orderItemEditAllowed(o)){
+    let aviso=document.createElement('p');aviso.className='muted';
+    aviso.textContent=o.status==='finalizado'
+     ?'Pedido finalizado não edita item. O ADM corrige excluindo o pedido na Gestão (estorna tudo).'
+     :'Este pedido já entrou em preparo: só o ADM corrige item agora, na Gestão.';
+    panel.append(aviso);
+   }else{
+    (o.items||[]).forEach((it,index)=>{
+     let linha=document.createElement('div');linha.className='order-item';
+     let nm=document.createElement('span');
+     nm.textContent=num(it.qty)+' × '+it.name+(it.dose?' (dose)':'')+(it.avulso?' (avulso)':'')+(it.feitoNaHora?' (feito na hora)':'');
+     if(it.note){let sm=document.createElement('small');sm.textContent='Obs.: '+it.note;nm.append(sm)}
+     let vl2=document.createElement('span');vl2.textContent=brl(it.qty*it.price);
+     linha.append(nm,makeOrderItemEditControls(o,it,index),vl2);panel.append(linha)});
+    let hint=document.createElement('p');hint.className='muted';
+    hint.textContent=who==='adm'
+     ?'Corrigir item: − ＋ ajusta a quantidade, 🗑️ exclui o item.'
+     :'Corrigir item enquanto está Novo: − ＋ ajusta, 🗑️ exclui. Depois do preparo, só o ADM.';
+    panel.append(hint);
+   }
+   card.append(panel);
+  }
+  box.append(card)}}
 function renderFazerPedido(){renderFpAppendMode();renderFpProducts();renderFpRecent()}
 /* ---------- modo comanda (adicionar itens no pedido aberto) ---------- */
 function fpAppendOrder(){return fpAppend?(db.orders||[]).find(o=>o.id===fpAppend.id):null}
@@ -2119,7 +2302,8 @@ function renderOrderDetail(){
  let additions=(o.additions||[]).filter(a=>a&&a.id);
  let additionById={};additions.forEach(a=>additionById[a.id]=a);
  let grupoAtual=null;
- (o.items||[]).forEach(it=>{
+ let editavel=typeof orderItemEditAllowed==='function'&&orderItemEditAllowed(o);
+ (o.items||[]).forEach((it,index)=>{
   /* itens adicionados depois ficam agrupados e identificados */
   let grupo=it.additionId||'';
   if(grupo&&grupo!==grupoAtual){
@@ -2136,8 +2320,14 @@ function renderOrderDetail(){
   nm.textContent=num(it.qty)+' × '+it.name+(it.dose?' (dose)':'')+(it.avulso?' (avulso)':'')+(it.feitoNaHora?' (feito na hora)':'');
   if(it.note){let sm=document.createElement('small');sm.textContent='Obs.: '+it.note;nm.append(sm)}
   let vl=document.createElement('span');vl.textContent=brl(it.qty*it.price);
-  rowEl.append(nm,vl);items.append(rowEl);});
+  rowEl.append(nm);
+  /* corrigir item lançado errado (ADM, pedido aberto): − qtd ＋ e 🗑️ */
+  if(editavel)rowEl.append(makeOrderItemEditControls(o,it,index));
+  rowEl.append(vl);items.append(rowEl);});
  body.append(items);
+ if(editavel){let hint=document.createElement('p');hint.className='muted';
+  hint.textContent='Corrigir item: − ＋ ajusta a quantidade, 🗑️ exclui o item.';
+  body.append(hint)}
  if(o.note){let nt=document.createElement('p');nt.className='muted';nt.textContent='Obs. geral: '+o.note;body.append(nt)}
  let tot=document.createElement('div');tot.className='order-total';
  let tl=document.createElement('span');tl.textContent='Total';
@@ -2173,8 +2363,9 @@ function renderOrderDetail(){
  }
  let pacts=document.createElement('div');pacts.className='order-actions print-actions';
  pacts.append(makePrintButtons(o));body.append(pacts);
- /* reimprimir só um complemento (cupom completo continua acima) */
- (o.additions||[]).filter(a=>a&&a.id).forEach(a=>{
+ /* reimprimir só um complemento (cupom completo continua acima);
+    complemento cujos itens foram todos excluídos não reimprime vazio */
+ (o.additions||[]).filter(a=>a&&a.id&&(o.items||[]).some(it=>it.additionId===a.id)).forEach(a=>{
   let hora='';try{hora=new Date(a.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch{}
   let rotulo=document.createElement('p');rotulo.className='muted';
   rotulo.textContent='Complemento adicionado'+(hora?' às '+hora:'')+(a.by?' por '+a.by:'')+':';
